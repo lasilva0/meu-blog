@@ -373,7 +373,7 @@ window.Quarto = {
 <section id="de-onde-vêm-essas-estruturas" class="level3">
 <h3 class="anchored" data-anchor-id="de-onde-vêm-essas-estruturas">De onde vêm essas estruturas?</h3>
 <p>Quando estudamos análise combinatória e probabilidade, o <strong>Triângulo de Pascal</strong> é quase sempre a primeira estrutura que encontramos. Ele organiza os coeficientes binomiais <span class="math inline">\(\binom{n}{i}\)</span> e guarda, em suas linhas, uma infinidade de identidades algébricas e combinatórias.</p>
-<p>Porém, quando tentamos calcular momentos de distribuições discretas — como somas do tipo <span class="math inline">\(\sum_{i=1}^{n} i^k \binom{n}{i}\)</span> — percebemos que o Triângulo de Pascal sozinho não basta. Ao derivar o binômio <span class="math inline">\((1+x)^n\)</span> sucessivas vezes, a matemática não nos entrega potências limpas <span class="math inline">\(i^k\)</span>, mas sim produtos de fatores consecutivos. É exatamente na ponte entre essas duas formas de escrever polinômios que nasce um primo menos famoso, mas igualmente poderoso: o <strong>Triângulo de Stirling</strong>.</p>
+<p>Porém, quando tentamos calcular momentos de distribuições discretas, como somas do tipo <span class="math inline">\(\sum_{i=1}^{n} i^k \binom{n}{i}\)</span>, percebemos que o Triângulo de Pascal sozinho não basta. Ao derivar o binômio <span class="math inline">\((1+x)^n\)</span> sucessivas vezes, a matemática não nos entrega potências limpas <span class="math inline">\(i^k\)</span>, mas sim produtos de fatores consecutivos. É exatamente na ponte entre essas duas formas de escrever polinômios que nasce um primo menos famoso, mas igualmente poderoso: o <strong>Triângulo de Stirling</strong>.</p>
 </section>
 <section id="parte-1-o-triângulo-de-pascal-e-a-identidade-de-vandermonde" class="level3">
 <h3 class="anchored" data-anchor-id="parte-1-o-triângulo-de-pascal-e-a-identidade-de-vandermonde">Parte 1: O Triângulo de Pascal e a identidade de Vandermonde</h3>
@@ -454,7 +454,7 @@ i^2 = \big[(i - 1) + 1\big] i^{\underline{1}} = \underbrace{i^{\underline{1}}(i 
 <p><span class="math display">\[
 i^3 = i \cdot \big[\mathbf{1}\cdot i^{\underline{1}} + \mathbf{1}\cdot i^{\underline{2}}\big] = \mathbf{1}\cdot (i \cdot i^{\underline{1}}) + \mathbf{1}\cdot (i \cdot i^{\underline{2}})
 \]</span></p>
-<p>Aplicamos o mesmo truque em cada bloco — escrevendo <span class="math inline">\(i = (i - 1) + 1\)</span> no primeiro e <span class="math inline">\(i = (i - 2) + 2\)</span> no segundo:</p>
+<p>Aplicamos o mesmo truque em cada bloco, escrevendo <span class="math inline">\(i = (i - 1) + 1\)</span> no primeiro e <span class="math inline">\(i = (i - 2) + 2\)</span> no segundo:</p>
 <p><span class="math display">\[\begin{align}
 i^3 &amp;= \mathbf{1}\cdot \big[(i - 1) + 1\big] i^{\underline{1}} + \mathbf{1}\cdot \big[(i - 2) + 2\big] i^{\underline{2}} \\
 &amp;= \mathbf{1}\cdot \big(i^{\underline{2}} + 1\cdot i^{\underline{1}}\big) + \mathbf{1}\cdot \big(i^{\underline{3}} + 2\cdot i^{\underline{2}}\big) \\

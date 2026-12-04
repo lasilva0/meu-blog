@@ -13,7 +13,7 @@ format:
 
 Quando estudamos análise combinatória e probabilidade, o **Triângulo de Pascal** é quase sempre a primeira estrutura que encontramos. Ele organiza os coeficientes binomiais $\binom{n}{i}$ e guarda, em suas linhas, uma infinidade de identidades algébricas e combinatórias.
 
-Porém, quando tentamos calcular momentos de distribuições discretas — como somas do tipo $\sum_{i=1}^{n} i^k \binom{n}{i}$ — percebemos que o Triângulo de Pascal sozinho não basta. Ao derivar o binômio $(1+x)^n$ sucessivas vezes, a matemática não nos entrega potências limpas $i^k$, mas sim produtos de fatores consecutivos. É exatamente na ponte entre essas duas formas de escrever polinômios que nasce um primo menos famoso, mas igualmente poderoso: o **Triângulo de Stirling**.
+Porém, quando tentamos calcular momentos de distribuições discretas, como somas do tipo $\sum_{i=1}^{n} i^k \binom{n}{i}$, percebemos que o Triângulo de Pascal sozinho não basta. Ao derivar o binômio $(1+x)^n$ sucessivas vezes, a matemática não nos entrega potências limpas $i^k$, mas sim produtos de fatores consecutivos. É exatamente na ponte entre essas duas formas de escrever polinômios que nasce um primo menos famoso, mas igualmente poderoso: o **Triângulo de Stirling**.
 
 ### Parte 1: O Triângulo de Pascal e a identidade de Vandermonde
 
@@ -122,7 +122,7 @@ $$
 i^3 = i \cdot \big[\mathbf{1}\cdot i^{\underline{1}} + \mathbf{1}\cdot i^{\underline{2}}\big] = \mathbf{1}\cdot (i \cdot i^{\underline{1}}) + \mathbf{1}\cdot (i \cdot i^{\underline{2}})
 $$
 
-Aplicamos o mesmo truque em cada bloco — escrevendo $i = (i - 1) + 1$ no primeiro e $i = (i - 2) + 2$ no segundo:
+Aplicamos o mesmo truque em cada bloco, escrevendo $i = (i - 1) + 1$ no primeiro e $i = (i - 2) + 2$ no segundo:
 
 \begin{align}
 i^3 &= \mathbf{1}\cdot \big[(i - 1) + 1\big] i^{\underline{1}} + \mathbf{1}\cdot \big[(i - 2) + 2\big] i^{\underline{2}} \\

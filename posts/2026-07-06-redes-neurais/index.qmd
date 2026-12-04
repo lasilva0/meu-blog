@@ -202,13 +202,13 @@ O forward pass é simplesmente o caminho dos dados da entrada até a saída. Dad
 
 Para uma rede com $L$ camadas, o cálculo em cada camada $\ell$ segue dois passos:
 
-**Passo 1 — pré-ativação:** combina linearmente as entradas com os pesos
+**Passo 1, pré-ativação:** combina linearmente as entradas com os pesos
 
 $$
 \mathbf{z}_\ell = \mathbf{a}_{\ell-1}\mathbf{W}_\ell + \mathbf{b}_\ell
 $$
 
-**Passo 2 — ativação:** aplica a função não-linear
+**Passo 2, ativação:** aplica a função não-linear
 
 $$
 \mathbf{a}_\ell = \phi_\ell\!\left(\mathbf{z}_\ell\right)
@@ -391,9 +391,9 @@ $$\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$$
 
 Queremos calcular $\dfrac{\partial s_k}{\partial z_j}$, ou seja, como a $k$-ésima saída varia quando mudamos a $j$-ésima entrada. Seja $f = e^{z_k}$ e $g = D$. Como estamos derivando em relação a $z_j$, temos dois casos:
 
-**Caso 1: $j = k$** — o numerador depende de $z_j$, então $f' = e^{z_k}$. O denominador também depende, com $g' = e^{z_j} = e^{z_k}$.
+**Caso 1: $j = k$.** O numerador depende de $z_j$, então $f' = e^{z_k}$. O denominador também depende, com $g' = e^{z_j} = e^{z_k}$.
 
-**Caso 2: $j \neq k$** — o numerador não depende de $z_j$, então $f' = 0$. Apenas o denominador contribui, com $g' = e^{z_j}$.
+**Caso 2: $j \neq k$.** O numerador não depende de $z_j$, então $f' = 0$. Apenas o denominador contribui, com $g' = e^{z_j}$.
 
 Assim para o caso 1 ($j = k$) temos: 
 
@@ -908,7 +908,7 @@ Uma **época** é uma passada completa por todo o conjunto de treinamento. Se te
 
 A escolha do número de épocas é um equilíbrio delicado:
 
-- **Poucas épocas:** a rede não teve tempo de aprender os padrões dos dados. O modelo fica *subajustado* (*underfitting*) — erro alto tanto no treino quanto na validação.
+- **Poucas épocas:** a rede não teve tempo de aprender os padrões dos dados. O modelo fica *subajustado* (*underfitting*), com erro alto tanto no treino quanto na validação.
 - **Muitas épocas:** a rede começa a "decorar" o conjunto de treino, inclusive o ruído. O erro de treino continua caindo, mas o erro de validação começa a subir. Isso é o *sobreajuste* (*overfitting*).
 
 Na prática, o comportamento típico das curvas de erro é:
@@ -945,7 +945,7 @@ Isso indica que estamos numa região quase plana da superfície de custo. É um 
 
 ### 3. Early stopping (parada antecipada)
 
-Este é o critério mais usado na prática. Monitoramos o erro num conjunto de **validação** (separado do treino) e paramos quando ele deixa de melhorar por um número $p$ de épocas consecutivas — o parâmetro chamado de *patience*:
+Este é o critério mais usado na prática. Monitoramos o erro num conjunto de **validação** (separado do treino) e paramos quando ele deixa de melhorar por um número $p$ de épocas consecutivas (o parâmetro chamado de *patience*):
 
 - A cada época, calculamos $\mathcal{L}_{\text{val}}$.
 - Se melhorou, guardamos os pesos atuais como os "melhores até agora".
@@ -971,7 +971,7 @@ $$
 \delta^{(1)} \sim \phi'(\mathbf{z}^{(1)}) \odot (\mathbf{W}^{(2)})^\top \phi'(\mathbf{z}^{(2)}) \odot (\mathbf{W}^{(3)})^\top \cdots \phi'(\mathbf{z}^{(L)})
 $$
 
-Aqui está o problema: se cada $\phi'(\mathbf{z})$ for um número menor que 1, multiplicar muitos deles ao longo das camadas faz o produto encolher exponencialmente. É como multiplicar $0.25 \times 0.25 \times 0.25 \times \cdots$ — o resultado tende rapidamente a zero.
+Aqui está o problema: se cada $\phi'(\mathbf{z})$ for um número menor que 1, multiplicar muitos deles ao longo das camadas faz o produto encolher exponencialmente. É como multiplicar $0.25 \times 0.25 \times 0.25 \times \cdots$, e o resultado tende rapidamente a zero.
 
 ### Por que a sigmoide é a grande culpada
 

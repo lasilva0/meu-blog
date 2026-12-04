@@ -629,11 +629,11 @@ y = \phi\left(\sum_{j=1}^{p} w_j x_j + b\right) = \phi(\mathbf{w}^T \mathbf{x} +
 <h2 class="anchored" data-anchor-id="forward-pass">Forward pass</h2>
 <p>O forward pass é simplesmente o caminho dos dados da entrada até a saída. Dado um vetor de entrada <span class="math inline">\(\mathbf{x}\)</span>, calculamos a saída de cada camada em sequência, usando os pesos e biases atuais. Nenhum ajuste acontece aqui: é só propagar.</p>
 <p>Para uma rede com <span class="math inline">\(L\)</span> camadas, o cálculo em cada camada <span class="math inline">\(\ell\)</span> segue dois passos:</p>
-<p><strong>Passo 1 — pré-ativação:</strong> combina linearmente as entradas com os pesos</p>
+<p><strong>Passo 1, pré-ativação:</strong> combina linearmente as entradas com os pesos</p>
 <p><span class="math display">\[
 \mathbf{z}_\ell = \mathbf{a}_{\ell-1}\mathbf{W}_\ell + \mathbf{b}_\ell
 \]</span></p>
-<p><strong>Passo 2 — ativação:</strong> aplica a função não-linear</p>
+<p><strong>Passo 2, ativação:</strong> aplica a função não-linear</p>
 <p><span class="math display">\[
 \mathbf{a}_\ell = \phi_\ell\!\left(\mathbf{z}_\ell\right)
 \]</span></p>
@@ -802,8 +802,8 @@ s_k = \frac{e^{z_k}}{D}.
 </div>
 </div>
 <p>Queremos calcular <span class="math inline">\(\dfrac{\partial s_k}{\partial z_j}\)</span>, ou seja, como a <span class="math inline">\(k\)</span>-ésima saída varia quando mudamos a <span class="math inline">\(j\)</span>-ésima entrada. Seja <span class="math inline">\(f = e^{z_k}\)</span> e <span class="math inline">\(g = D\)</span>. Como estamos derivando em relação a <span class="math inline">\(z_j\)</span>, temos dois casos:</p>
-<p><strong>Caso 1: <span class="math inline">\(j = k\)</span></strong> — o numerador depende de <span class="math inline">\(z_j\)</span>, então <span class="math inline">\(f' = e^{z_k}\)</span>. O denominador também depende, com <span class="math inline">\(g' = e^{z_j} = e^{z_k}\)</span>.</p>
-<p><strong>Caso 2: <span class="math inline">\(j \neq k\)</span></strong> — o numerador não depende de <span class="math inline">\(z_j\)</span>, então <span class="math inline">\(f' = 0\)</span>. Apenas o denominador contribui, com <span class="math inline">\(g' = e^{z_j}\)</span>.</p>
+<p><strong>Caso 1: <span class="math inline">\(j = k\)</span>.</strong> O numerador depende de <span class="math inline">\(z_j\)</span>, então <span class="math inline">\(f' = e^{z_k}\)</span>. O denominador também depende, com <span class="math inline">\(g' = e^{z_j} = e^{z_k}\)</span>.</p>
+<p><strong>Caso 2: <span class="math inline">\(j \neq k\)</span>.</strong> O numerador não depende de <span class="math inline">\(z_j\)</span>, então <span class="math inline">\(f' = 0\)</span>. Apenas o denominador contribui, com <span class="math inline">\(g' = e^{z_j}\)</span>.</p>
 <p>Assim para o caso 1 (<span class="math inline">\(j = k\)</span>) temos:</p>
 <p><span class="math display">\[
 \frac{\partial s_k}{\partial z_k} = \frac{e^{z_k} D - (e^{z_k})^2}{D^2} = \frac{e^{z_k}}{D} - \Bigg(\frac{e^{z_k}}{D}\Bigg)^2
@@ -1195,7 +1195,7 @@ C \to \mathbf{a}_2 \to \mathbf{z}_2 \to \mathbf{a}_1 \to \mathbf{z}_1 \to \mathb
 <p>Uma <strong>época</strong> é uma passada completa por todo o conjunto de treinamento. Se temos <span class="math inline">\(N\)</span> exemplos e usamos lotes (<em>batches</em>) de tamanho <span class="math inline">\(m\)</span>, cada época consiste em <span class="math inline">\(\lceil N/m \rceil\)</span> iterações de atualização (uma por lote). O número de épocas é, portanto, quantas vezes o algoritmo percorre o dataset inteiro.</p>
 <p>A escolha do número de épocas é um equilíbrio delicado:</p>
 <ul>
-<li><strong>Poucas épocas:</strong> a rede não teve tempo de aprender os padrões dos dados. O modelo fica <em>subajustado</em> (<em>underfitting</em>) — erro alto tanto no treino quanto na validação.</li>
+<li><strong>Poucas épocas:</strong> a rede não teve tempo de aprender os padrões dos dados. O modelo fica <em>subajustado</em> (<em>underfitting</em>), com erro alto tanto no treino quanto na validação.</li>
 <li><strong>Muitas épocas:</strong> a rede começa a “decorar” o conjunto de treino, inclusive o ruído. O erro de treino continua caindo, mas o erro de validação começa a subir. Isso é o <em>sobreajuste</em> (<em>overfitting</em>).</li>
 </ul>
 <p>Na prática, o comportamento típico das curvas de erro é:</p>
@@ -1225,7 +1225,7 @@ C \to \mathbf{a}_2 \to \mathbf{z}_2 \to \mathbf{a}_1 \to \mathbf{z}_1 \to \mathb
 </section>
 <section id="early-stopping-parada-antecipada" class="level3">
 <h3 class="anchored" data-anchor-id="early-stopping-parada-antecipada">3. Early stopping (parada antecipada)</h3>
-<p>Este é o critério mais usado na prática. Monitoramos o erro num conjunto de <strong>validação</strong> (separado do treino) e paramos quando ele deixa de melhorar por um número <span class="math inline">\(p\)</span> de épocas consecutivas — o parâmetro chamado de <em>patience</em>:</p>
+<p>Este é o critério mais usado na prática. Monitoramos o erro num conjunto de <strong>validação</strong> (separado do treino) e paramos quando ele deixa de melhorar por um número <span class="math inline">\(p\)</span> de épocas consecutivas (o parâmetro chamado de <em>patience</em>):</p>
 <ul>
 <li>A cada época, calculamos <span class="math inline">\(\mathcal{L}_{\text{val}}\)</span>.</li>
 <li>Se melhorou, guardamos os pesos atuais como os “melhores até agora”.</li>
@@ -1246,7 +1246,7 @@ C \to \mathbf{a}_2 \to \mathbf{z}_2 \to \mathbf{a}_1 \to \mathbf{z}_1 \to \mathb
 <p><span class="math display">\[
 \delta^{(1)} \sim \phi'(\mathbf{z}^{(1)}) \odot (\mathbf{W}^{(2)})^\top \phi'(\mathbf{z}^{(2)}) \odot (\mathbf{W}^{(3)})^\top \cdots \phi'(\mathbf{z}^{(L)})
 \]</span></p>
-<p>Aqui está o problema: se cada <span class="math inline">\(\phi'(\mathbf{z})\)</span> for um número menor que 1, multiplicar muitos deles ao longo das camadas faz o produto encolher exponencialmente. É como multiplicar <span class="math inline">\(0.25 \times 0.25 \times 0.25 \times \cdots\)</span> — o resultado tende rapidamente a zero.</p>
+<p>Aqui está o problema: se cada <span class="math inline">\(\phi'(\mathbf{z})\)</span> for um número menor que 1, multiplicar muitos deles ao longo das camadas faz o produto encolher exponencialmente. É como multiplicar <span class="math inline">\(0.25 \times 0.25 \times 0.25 \times \cdots\)</span>, e o resultado tende rapidamente a zero.</p>
 <section id="por-que-a-sigmoide-é-a-grande-culpada" class="level3">
 <h3 class="anchored" data-anchor-id="por-que-a-sigmoide-é-a-grande-culpada">Por que a sigmoide é a grande culpada</h3>
 <p>Voltando às derivadas que vimos antes, a sigmoide tem:</p>

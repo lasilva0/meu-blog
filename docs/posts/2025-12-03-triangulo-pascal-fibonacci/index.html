@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-03">
+<meta name="description" content="Uma jornada visual e algébrica de como as combinações geram o Triângulo de Pascal, a Relação de Stifel, o Teorema das Colunas e os números de Fibonacci">
+
+<title>O Triângulo de Pascal, Combinações e a Sequência de Fibonacci – L-Stats Blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2e18a8c41325edfa3a5c3b48c7de22be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-2e546b2fea30064d03b08e142d98e94b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-2e18a8c41325edfa3a5c3b48c7de22be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../styles-dark-override.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">L-Stats Blog</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/lasilva0"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">O Triângulo de Pascal, Combinações e a Sequência de Fibonacci</h1>
+                  <div>
+        <div class="description">
+          Uma jornada visual e algébrica de como as combinações geram o Triângulo de Pascal, a Relação de Stifel, o Teorema das Colunas e os números de Fibonacci
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">combinatória</div>
+                <div class="quarto-category">matemática</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 3, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#de-onde-vêm-esses-números" id="toc-de-onde-vêm-esses-números" class="nav-link active" data-scroll-target="#de-onde-vêm-esses-números">De onde vêm esses números?</a></li>
+  <li><a href="#as-duas-formas-de-enxergar-o-triângulo" id="toc-as-duas-formas-de-enxergar-o-triângulo" class="nav-link" data-scroll-target="#as-duas-formas-de-enxergar-o-triângulo">As duas formas de enxergar o Triângulo</a></li>
+  <li><a href="#a-relação-de-stifel-garantindo-cada-linha-a-partir-das-anteriores" id="toc-a-relação-de-stifel-garantindo-cada-linha-a-partir-das-anteriores" class="nav-link" data-scroll-target="#a-relação-de-stifel-garantindo-cada-linha-a-partir-das-anteriores">A Relação de Stifel: garantindo cada linha a partir das anteriores</a></li>
+  <li><a href="#o-teorema-das-colunas-identidade-do-taco-de-hóquei" id="toc-o-teorema-das-colunas-identidade-do-taco-de-hóquei" class="nav-link" data-scroll-target="#o-teorema-das-colunas-identidade-do-taco-de-hóquei">O Teorema das Colunas (Identidade do Taco de Hóquei)</a></li>
+  <li><a href="#como-a-sequência-de-fibonacci-emerge-das-combinações" id="toc-como-a-sequência-de-fibonacci-emerge-das-combinações" class="nav-link" data-scroll-target="#como-a-sequência-de-fibonacci-emerge-das-combinações">Como a Sequência de Fibonacci emerge das combinações</a></li>
+  <li><a href="#fibonacci-sem-álgebra-cobrindo-um-tabuleiro-com-peças" id="toc-fibonacci-sem-álgebra-cobrindo-um-tabuleiro-com-peças" class="nav-link" data-scroll-target="#fibonacci-sem-álgebra-cobrindo-um-tabuleiro-com-peças">Fibonacci sem álgebra: cobrindo um tabuleiro com peças</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+
+<section id="de-onde-vêm-esses-números" class="level3">
+<h3 class="anchored" data-anchor-id="de-onde-vêm-esses-números">De onde vêm esses números?</h3>
+<p>Quando a gente olha para o <strong>Triângulo de Pascal</strong> pela primeira vez, ele parece apenas um truque aritmético bonito de somar dois números de cima para achar o de baixo. Mas, na verdade, ele é o retrato exato do processo de <strong>escolha sem ordem</strong>, ou seja, das combinações.</p>
+<p>Imagine que temos um conjunto com <span class="math inline">\(n\)</span> objetos distintos, por exemplo <span class="math inline">\(\{A, B, C\}\)</span>, e queremos formar subconjuntos de tamanho <span class="math inline">\(k\)</span>. Para montar qualquer grupo, percorremos os objetos <strong>um de cada vez</strong> e tomamos uma decisão binária para cada item: <strong>entra no grupo</strong> ou <strong>fica de fora</strong>.</p>
+<ul>
+<li><strong>Antes de decidir (<span class="math inline">\(n=0, k=0\)</span>):</strong> ainda não escolhemos nada. Só existe <span class="math inline">\(1\)</span> estado possível, que é o conjunto vazio <span class="math inline">\(\{\}\)</span>. Valor: <span class="math inline">\(\mathbf{1}\)</span>.</li>
+<li><strong>Decidindo sobre o 1º objeto (<span class="math inline">\(A\)</span>):</strong>
+<ul>
+<li>Fica de fora (<span class="math inline">\(k=0\)</span>): temos <span class="math inline">\(\{\}\)</span> (<span class="math inline">\(\mathbf{1}\)</span> maneira).</li>
+<li>Entra (<span class="math inline">\(k=1\)</span>): temos <span class="math inline">\(\{A\}\)</span> (<span class="math inline">\(\mathbf{1}\)</span> maneira).</li>
+</ul></li>
+<li><strong>Decidindo sobre o 2º objeto (<span class="math inline">\(B\)</span>):</strong>
+<ul>
+<li>Para <span class="math inline">\(k=0\)</span>: mantemos apenas o vazio <span class="math inline">\(\{\}\)</span> (<span class="math inline">\(\mathbf{1}\)</span> maneira).</li>
+<li>Para <span class="math inline">\(k=1\)</span>: pegamos os grupos que já tinham <span class="math inline">\(1\)</span> elemento (<span class="math inline">\(\{A\}\)</span>) e <strong>não colocamos</strong> <span class="math inline">\(B\)</span>, <strong>OU</strong> pegamos o vazio (<span class="math inline">\(\{\}\)</span>) e <strong>colocamos</strong> <span class="math inline">\(B\)</span> (<span class="math inline">\(\{B\}\)</span>). Total: <span class="math inline">\(1 + 1 = \mathbf{2}\)</span> maneiras.</li>
+<li>Para <span class="math inline">\(k=2\)</span>: pegamos <span class="math inline">\(\{A\}\)</span> e colocamos <span class="math inline">\(B\)</span> (<span class="math inline">\(\{A, B\}\)</span>) (<span class="math inline">\(\mathbf{1}\)</span> maneira).</li>
+</ul></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Caminhos na grade e combinações">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Caminhos na grade e combinações
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cada célula na <strong>Linha</strong> <span class="math inline">\(n\)</span> e <strong>Coluna</strong> <span class="math inline">\(k\)</span> do triângulo guarda exatamente o coeficiente binomial <span class="math inline">\(\binom{n}{k} = \frac{n!}{k!(n-k)!}\)</span>.</p>
+<p>Se alinharmos o triângulo à esquerda em uma malha quadrada, <span class="math inline">\(\binom{n}{k}\)</span> conta de quantas maneiras diferentes conseguimos sair do topo <span class="math inline">\((0,0)\)</span> e chegar até a célula <span class="math inline">\((n,k)\)</span> dando <span class="math inline">\(n\)</span> passos no total, onde <strong>descer reto</strong> significa <em>não escolher o item</em> e <strong>descer na diagonal direita</strong> significa <em>escolher o item</em>. Como temos <span class="math inline">\(n\)</span> passos e precisamos dar exatamente <span class="math inline">\(k\)</span> passos para a direita, existem <span class="math inline">\(\binom{n}{k}\)</span> caminhos possíveis.</p>
+</div>
+</div>
+</section>
+<section id="as-duas-formas-de-enxergar-o-triângulo" class="level3">
+<h3 class="anchored" data-anchor-id="as-duas-formas-de-enxergar-o-triângulo">As duas formas de enxergar o Triângulo</h3>
+<section id="forma-piramidal-simétrica" class="level4">
+<h4 class="anchored" data-anchor-id="forma-piramidal-simétrica">1. Forma Piramidal (Simétrica)</h4>
+<p>Essa visualização destaca a simetria dos complementares <span class="math inline">\(\binom{n}{k} = \binom{n}{n-k}\)</span> e mostra cada elemento interno como a soma dos dois vizinhos imediatamente acima dele.</p>
+<p>Escrito em termos das combinações, o triângulo é exatamente isto: a posição <span class="math inline">\(k\)</span> da linha <span class="math inline">\(n\)</span> guarda <span class="math inline">\(\binom{n}{k}\)</span>.</p>
+<p><span class="math display">\[
+\begin{array}{rc}
+\text{Linha } 0: &amp; \binom{0}{0} \\[0.8em]
+\text{Linha } 1: &amp; \binom{1}{0} \quad \binom{1}{1} \\[0.8em]
+\text{Linha } 2: &amp; \binom{2}{0} \quad \binom{2}{1} \quad \binom{2}{2} \\[0.8em]
+\text{Linha } 3: &amp; \binom{3}{0} \quad \binom{3}{1} \quad \binom{3}{2} \quad \binom{3}{3} \\[0.8em]
+\text{Linha } 4: &amp; \binom{4}{0} \quad \binom{4}{1} \quad \binom{4}{2} \quad \binom{4}{3} \quad \binom{4}{4} \\[0.8em]
+\text{Linha } 5: &amp; \binom{5}{0} \quad \binom{5}{1} \quad \binom{5}{2} \quad \binom{5}{3} \quad \binom{5}{4} \quad \binom{5}{5} \\[0.8em]
+\vdots &amp; \vdots \\[0.8em]
+\text{Linha } n: &amp; \binom{n}{0} \quad \binom{n}{1} \quad \cdots \quad \binom{n}{n-1} \quad \binom{n}{n}
+\end{array}
+\]</span></p>
+<p>Nessa forma, três propriedades ficam visíveis:</p>
+<ul>
+<li><strong>Bordas iguais a <span class="math inline">\(1\)</span>:</strong> <span class="math inline">\(\binom{n}{0} = \binom{n}{n} = 1\)</span>, o primeiro e o último termo de cada linha.</li>
+<li><strong>Simetria:</strong> <span class="math inline">\(\binom{n}{k} = \binom{n}{n-k}\)</span>, que torna cada linha igual lida de trás para frente.</li>
+<li><strong>Regra de construção:</strong> cada termo interno é a soma dos dois acima dele, <span class="math inline">\(\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}\)</span>, a Relação de Stifel que veremos adiante.</li>
+</ul>
+<p>Calculando cada combinação, obtemos os números do triângulo:</p>
+<pre class="text"><code>Linha 0:                       1
+Linha 1:                     1   1
+Linha 2:                   1   2   1
+Linha 3:                 1   3   3   1
+Linha 4:               1   4   6   4   1
+Linha 5:             1   5  10  10   5   1
+Linha 6:           1   6  15  20  15   6   1
+Linha 7:         1   7  21  35  35  21   7   1
+Linha 8:       1   8  28  56  70  56  28   8   1
+Linha 9:     1   9  36  84 126 126  84  36   9   1
+Linha 10:  1  10  45 120 210 252 210 120  45  10   1</code></pre>
+</section>
+<section id="forma-tabular-alinhada-à-esquerda" class="level4">
+<h4 class="anchored" data-anchor-id="forma-tabular-alinhada-à-esquerda">2. Forma Tabular (Alinhada à Esquerda)</h4>
+<p>Aqui organizamos os coeficientes por linha <span class="math inline">\(n\)</span> e coluna <span class="math inline">\(k\)</span>, o que facilita muito na hora de enxergar as somas de colunas e as diagonais de Fibonacci:</p>
+<pre class="text"><code>n \ k |   0    1    2    3    4    5    6    7    8    9   10
+------+-------------------------------------------------------
+  0   |   1
+  1   |   1    1
+  2   |   1    2    1
+  3   |   1    3    3    1
+  4   |   1    4    6    4    1
+  5   |   1    5   10   10    5    1
+  6   |   1    6   15   20   15    6    1
+  7   |   1    7   21   35   35   21    7    1
+  8   |   1    8   28   56   70   56   28    8    1
+  9   |   1    9   36   84  126  126   84   36    9    1
+ 10   |   1   10   45  120  210  252  210  120   45   10    1</code></pre>
+<hr>
+</section>
+</section>
+<section id="a-relação-de-stifel-garantindo-cada-linha-a-partir-das-anteriores" class="level3">
+<h3 class="anchored" data-anchor-id="a-relação-de-stifel-garantindo-cada-linha-a-partir-das-anteriores">A Relação de Stifel: garantindo cada linha a partir das anteriores</h3>
+<p>O motor que garante que todo número interno da linha <span class="math inline">\(n\)</span> seja formado exclusivamente pela soma dos dois vizinhos da linha <span class="math inline">\(n - 1\)</span> é a <strong>Relação de Stifel</strong>:</p>
+<p><span id="eq-stifel"><span class="math display">\[
+\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}
+\tag{1}\]</span></span></p>
+<section id="visualizando-na-prática" class="level4">
+<h4 class="anchored" data-anchor-id="visualizando-na-prática">Visualizando na prática</h4>
+<p>Pegue o número <strong>6</strong> no meio da <strong>Linha 4</strong>, na posição <span class="math inline">\(k = 2\)</span> (<span class="math inline">\(\binom{4}{2} = 6\)</span>). Os dois números imediatamente acima dele estão na <strong>Linha 3</strong>, nas posições <span class="math inline">\(k = 1\)</span> (<span class="math inline">\(\binom{3}{1} = 3\)</span>) e <span class="math inline">\(k = 2\)</span> (<span class="math inline">\(\binom{3}{2} = 3\)</span>):</p>
+<pre class="text"><code>Linha 3:                 1   3   3   1       &lt;-- acima dele: 3 e 3
+                            \ /
+Linha 4:               1   4  [6]  4   1     &lt;-- ele é: 3 + 3 = 6</code></pre>
+</section>
+<section id="provando-algebricamente-abrindo-os-fatoriais" class="level4">
+<h4 class="anchored" data-anchor-id="provando-algebricamente-abrindo-os-fatoriais">Provando algebricamente (abrindo os fatoriais)</h4>
+<p>Para mostrar que isso vale sempre, basta abrir a definição <span class="math inline">\(\binom{n}{k} = \frac{n!}{k!(n-k)!}\)</span> nos dois termos do lado direito de (<a href="#eq-stifel" class="quarto-xref">1</a>) e colocar o denominador comum <span class="math inline">\(k!(n-k)!\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\binom{n-1}{k-1} + \binom{n-1}{k} &amp;= \frac{(n-1)!}{(k-1)!(n-k)!} + \frac{(n-1)!}{k!(n-k-1)!} \\
+&amp;= \frac{(n-1)! \cdot k}{k!(n-k)!} + \frac{(n-1)! \cdot (n-k)}{k!(n-k)!} \\
+&amp;= \frac{(n-1)! \big[k + (n - k)\big]}{k!(n-k)!} \\
+&amp;= \frac{n \cdot (n-1)!}{k!(n-k)!} \\
+&amp;= \frac{n!}{k!(n-k)!} = \binom{n}{k}.
+\end{aligned}
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="O argumento combinatório por trás de Stifel">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>O argumento combinatório por trás de Stifel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Imagine que temos <span class="math inline">\(n\)</span> pessoas e queremos formar uma comissão de <span class="math inline">\(k\)</span> pessoas. Escolha uma pessoa específica, digamos o <strong>Ramon</strong>, e separe todas as comissões possíveis em dois casos mutuamente exclusivos:</p>
+<ol type="1">
+<li><strong>Comissões em que o Ramon entra:</strong> como <span class="math inline">\(1\)</span> vaga já é dele, precisamos escolher os outros <span class="math inline">\(k - 1\)</span> membros dentre as <span class="math inline">\(n - 1\)</span> pessoas restantes. Temos <span class="math inline">\(\binom{n-1}{k-1}\)</span> maneiras.</li>
+<li><strong>Comissões em que o Ramon fica de fora:</strong> precisamos escolher todos os <span class="math inline">\(k\)</span> membros dentre as <span class="math inline">\(n - 1\)</span> pessoas restantes. Temos <span class="math inline">\(\binom{n-1}{k}\)</span> maneiras.</li>
+</ol>
+<p>Somando os dois casos, obtemos <span class="math inline">\(\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}\)</span>. Como as bordas são sempre <span class="math inline">\(1\)</span> (<span class="math inline">\(\binom{n}{0} = \binom{n}{n} = 1\)</span>), essa regra constrói o triângulo inteiro por indução.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="o-teorema-das-colunas-identidade-do-taco-de-hóquei" class="level3">
+<h3 class="anchored" data-anchor-id="o-teorema-das-colunas-identidade-do-taco-de-hóquei">O Teorema das Colunas (Identidade do Taco de Hóquei)</h3>
+<p>Outra propriedade bem elegante aparece quando somamos os elementos de uma mesma coluna <span class="math inline">\(k\)</span>, descendo desde o topo da coluna (linha <span class="math inline">\(k\)</span>) até uma linha <span class="math inline">\(n\)</span> qualquer:</p>
+<p><span id="eq-colunas"><span class="math display">\[
+\sum_{i=k}^{n} \binom{i}{k} = \binom{k}{k} + \binom{k+1}{k} + \binom{k+2}{k} + \cdots + \binom{n}{k} = \binom{n+1}{k+1}
+\tag{2}\]</span></span></p>
+<p>Na forma tabular alinhada à esquerda, a soma desce reto pela coluna <span class="math inline">\(k\)</span> e “dobra” uma casa na diagonal para a direita (linha <span class="math inline">\(n+1\)</span>, coluna <span class="math inline">\(k+1\)</span>), desenhando um <strong>taco de hóquei</strong>. É daí que vem o nome da identidade: a figura abaixo destaca esse desenho no próprio triângulo, com o “cabo” formado pelos termos somados ao longo da coluna e a “lâmina” no resultado, uma casa à direita e uma linha abaixo.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="HockeyStick.jpg" class="img-fluid figure-img" style="width:60.0%" alt="Triângulo de Pascal com os termos de uma coluna destacados e o resultado da soma na diagonal, formando o desenho de um taco de hóquei."></p>
+<figcaption>Identidade do taco de hóquei no Triângulo de Pascal: a soma dos termos da coluna é igual ao elemento que “dobra” na diagonal.</figcaption>
+</figure>
+</div>
+<p>Por exemplo, somando os termos da <strong>Coluna</strong> <span class="math inline">\(k = 2\)</span> da linha <span class="math inline">\(2\)</span> até a linha <span class="math inline">\(5\)</span>:</p>
+<p><span class="math display">\[
+\binom{2}{2} + \binom{3}{2} + \binom{4}{2} + \binom{5}{2} = 1 + 3 + 6 + 10 = \mathbf{20} = \binom{6}{3}.
+\]</span></p>
+<section id="prova-por-soma-telescópica" class="level4">
+<h4 class="anchored" data-anchor-id="prova-por-soma-telescópica">Prova por soma telescópica</h4>
+<p>Para provar (<a href="#eq-colunas" class="quarto-xref">2</a>), pegamos a Relação de Stifel (<a href="#eq-stifel" class="quarto-xref">1</a>) fazemos a substituição do índice <span class="math inline">\(n\)</span> por <span class="math inline">\(i+1\)</span> e <span class="math inline">\(k\)</span> por <span class="math inline">\(k+1.\)</span> Depois, isolamos o segundo termo para escrever qualquer binomial como uma diferença:</p>
+<p><span class="math display">\[
+\binom{i}{k} = \binom{i+1}{k+1} - \binom{i}{k+1}.
+\]</span></p>
+<p>Agora aplicamos essa reescrita em cada parcela da soma da coluna (lembrando que, para o primeiro termo <span class="math inline">\(i = k\)</span>, vale <span class="math inline">\(\binom{k}{k} = 1 = \binom{k+1}{k+1}\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{i=k}^{n} \binom{i}{k} &amp;= \binom{k}{k} + \binom{k+1}{k} + \binom{k+2}{k} + \cdots + \binom{n}{k} \\
+&amp;= \binom{k+1}{k+1} + \left[\binom{k+2}{k+1} - \binom{k+1}{k+1}\right] + \left[\binom{k+3}{k+1} - \binom{k+2}{k+1}\right] + \cdots + \left[\binom{n+1}{k+1} - \binom{n}{k+1}\right].
+\end{aligned}
+\]</span></p>
+<p>Perceba o cancelamento telescópico acontecendo termo a termo: <span class="math inline">\(\binom{k+1}{k+1}\)</span> corta com <span class="math inline">\(-\binom{k+1}{k+1}\)</span>, depois <span class="math inline">\(\binom{k+2}{k+1}\)</span> corta com <span class="math inline">\(-\binom{k+2}{k+1}\)</span>, e assim vai até <span class="math inline">\(-\binom{n}{k+1}\)</span>. Sobra intacto apenas o último termo positivo:</p>
+<p><span class="math display">\[
+\sum_{i=k}^{n} \binom{i}{k} = \binom{n+1}{k+1}.
+\]</span></p>
+<hr>
+</section>
+</section>
+<section id="como-a-sequência-de-fibonacci-emerge-das-combinações" class="level3">
+<h3 class="anchored" data-anchor-id="como-a-sequência-de-fibonacci-emerge-das-combinações">Como a Sequência de Fibonacci emerge das combinações</h3>
+<p>Se olharmos para o Triângulo de Pascal na <strong>forma tabular alinhada à esquerda</strong> e traçarmos diagonais ascendentes a <span class="math inline">\(45^\circ\)</span>, começando na coluna <span class="math inline">\(k = 0\)</span> da linha <span class="math inline">\(n\)</span>, subindo <strong>1 linha</strong> e avançando <strong>1 coluna para a direita</strong> a cada passo, a soma dos coeficientes binomiais atravessados gera exatamente a <strong>Sequência de Fibonacci</strong>:</p>
+<p><span id="eq-fibonacci"><span class="math display">\[
+S_{n+1} = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n - k}{k} = \binom{n}{0} + \binom{n-1}{1} + \binom{n-2}{2} + \cdots = F_{n+1}
+\tag{3}\]</span></span></p>
+<p>A figura abaixo mostra essas diagonais traçadas sobre o triângulo alinhado à esquerda. Os números atravessados por cada diagonal, quando somados, resultam em um número de Fibonacci.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="pascal-alinhado.png" class="img-fluid figure-img" style="width:60.0%" alt="Triângulo de Pascal alinhado à esquerda com diagonais ascendentes destacadas, cujas somas formam a sequência de Fibonacci."></p>
+<figcaption>Os números de Fibonacci emergindo das diagonais ascendentes do Triângulo de Pascal alinhado à esquerda.</figcaption>
+</figure>
+</div>
+<p>Acompanhando as primeiras diagonais:</p>
+<ul>
+<li><strong><span class="math inline">\(n = 0\)</span>:</strong> <span class="math inline">\(\binom{0}{0} = \mathbf{1} = F_1\)</span></li>
+<li><strong><span class="math inline">\(n = 1\)</span>:</strong> <span class="math inline">\(\binom{1}{0} = \mathbf{1} = F_2\)</span></li>
+<li><strong><span class="math inline">\(n = 2\)</span>:</strong> <span class="math inline">\(\binom{2}{0} + \binom{1}{1} = 1 + 1 = \mathbf{2} = F_3\)</span></li>
+<li><strong><span class="math inline">\(n = 3\)</span>:</strong> <span class="math inline">\(\binom{3}{0} + \binom{2}{1} = 1 + 2 = \mathbf{3} = F_4\)</span></li>
+<li><strong><span class="math inline">\(n = 4\)</span>:</strong> <span class="math inline">\(\binom{4}{0} + \binom{3}{1} + \binom{2}{2} = 1 + 3 + 1 = \mathbf{5} = F_5\)</span></li>
+<li><strong><span class="math inline">\(n = 5\)</span>:</strong> <span class="math inline">\(\binom{5}{0} + \binom{4}{1} + \binom{3}{2} = 1 + 4 + 3 = \mathbf{8} = F_6\)</span></li>
+<li><strong><span class="math inline">\(n = 15\)</span>:</strong> <span class="math inline">\(\binom{15}{0} + \binom{14}{1} + \binom{13}{2} + \cdots + \binom{8}{7} = 1 + 14 + 78 + 220 + 330 + 252 + 84 + 8 = \mathbf{987} = F_{16}\)</span></li>
+</ul>
+<section id="provando-que-s_n1-s_n-s_n-1-via-stifel" class="level4">
+<h4 class="anchored" data-anchor-id="provando-que-s_n1-s_n-s_n-1-via-stifel">Provando que <span class="math inline">\(S_{n+1} = S_n + S_{n-1}\)</span> via Stifel</h4>
+<p>Para ver de onde surge a recorrência de Fibonacci, pegamos a soma <span class="math inline">\(S_{n+1}\)</span> em (<a href="#eq-fibonacci" class="quarto-xref">3</a>), separamos o primeiro termo (<span class="math inline">\(\binom{n}{0} = \binom{n-1}{0} = 1\)</span>) e abrimos cada termo seguinte usando a Relação de Stifel (<a href="#eq-stifel" class="quarto-xref">1</a>):</p>
+<p><span class="math display">\[
+\binom{n-k}{k} = \binom{n-1-k}{k} + \binom{n-1-k}{k-1}.
+\]</span></p>
+<p>Substituindo na soma:</p>
+<p><span class="math display">\[
+\begin{aligned}
+S_{n+1} &amp;= \binom{n}{0} + \sum_{k=1}^{\lfloor n/2 \rfloor} \binom{n-k}{k} \\
+&amp;= \binom{n-1}{0} + \sum_{k=1}^{\lfloor n/2 \rfloor} \left[ \binom{n-1-k}{k} + \binom{n-1-k}{k-1} \right].
+\end{aligned}
+\]</span></p>
+<p>Agora separamos em duas somas e reindexamos a segunda parcela fazendo <span class="math inline">\(j = k - 1\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+S_{n+1} &amp;= \underbrace{\left[ \binom{n-1}{0} + \sum_{k=1}^{\lfloor (n-1)/2 \rfloor} \binom{(n-1)-k}{k} \right]}_{=\, S_n} + \underbrace{\left[ \sum_{j=0}^{\lfloor (n-2)/2 \rfloor} \binom{(n-2)-j}{j} \right]}_{=\, S_{n-1}} \\
+&amp;= S_n + S_{n-1}.
+\end{aligned}
+\]</span></p>
+<p><em>(Nota: quando <span class="math inline">\(n\)</span> é par, o último termo da primeira soma tem <span class="math inline">\(\binom{n/2 - 1}{n/2} = 0\)</span>, o que ajusta o limite superior exatamente para <span class="math inline">\(\lfloor (n-1)/2 \rfloor\)</span>.)</em></p>
+<hr>
+</section>
+</section>
+<section id="fibonacci-sem-álgebra-cobrindo-um-tabuleiro-com-peças" class="level3">
+<h3 class="anchored" data-anchor-id="fibonacci-sem-álgebra-cobrindo-um-tabuleiro-com-peças">Fibonacci sem álgebra: cobrindo um tabuleiro com peças</h3>
+<p>Existe uma forma de ver a sequência de Fibonacci surgindo do Triângulo de Pascal sem fazer nenhuma conta de álgebra. Imagine uma tira com <span class="math inline">\(n\)</span> casinhas em fila, <code>[ ][ ][ ]...[ ]</code>, e apenas dois tipos de peças:</p>
+<ul>
+<li><strong>Quadradinho</strong> (<span class="math inline">\(1 \times 1\)</span>): cobre 1 casinha, <code>[ ]</code>.</li>
+<li><strong>Dominó</strong> (<span class="math inline">\(1 \times 2\)</span>): cobre 2 casinhas vizinhas, <code>[==]</code>.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="tabuleiro_1xn.jpg" class="img-fluid figure-img" style="width:80.0%" alt="Tabuleiro 1 por n coberto com quadradinhos de uma casa e dominós de duas casas."></p>
+<figcaption>Tabuleiro <span class="math inline">\(1 \times n\)</span> coberto com quadradinhos e dominós.</figcaption>
+</figure>
+</div>
+<section id="o-encaixe-passo-a-passo" class="level4">
+<h4 class="anchored" data-anchor-id="o-encaixe-passo-a-passo">O encaixe passo a passo</h4>
+<p>Chamemos de <span class="math inline">\(f_n\)</span> o número total de maneiras de preencher uma tira de tamanho <span class="math inline">\(n\)</span>. Vamos contar de <span class="math inline">\(n = 0\)</span> até <span class="math inline">\(n = 5\)</span>:</p>
+<ul>
+<li><strong><span class="math inline">\(n = 0\)</span></strong> (tira vazia): existe <span class="math inline">\(1\)</span> maneira, que é não colocar nenhuma peça. Logo, <span class="math inline">\(f_0 = \mathbf{1}\)</span>.</li>
+<li><strong><span class="math inline">\(n = 1\)</span></strong> (<code>[ ]</code>): só cabe um quadradinho. Logo, <span class="math inline">\(f_1 = \mathbf{1}\)</span>.</li>
+<li><strong><span class="math inline">\(n = 2\)</span></strong> (<code>[ ][ ]</code>): podemos usar dois quadradinhos, <code>[ ][ ]</code>, ou um dominó, <code>[==]</code>. Logo, <span class="math inline">\(f_2 = \mathbf{2}\)</span>.</li>
+<li><strong><span class="math inline">\(n = 3\)</span></strong> (<code>[ ][ ][ ]</code>): as maneiras são <code>[ ][ ][ ]</code>, <code>[==][ ]</code> e <code>[ ][==]</code>. Logo, <span class="math inline">\(f_3 = \mathbf{3}\)</span>.</li>
+<li><strong><span class="math inline">\(n = 4\)</span></strong> (<code>[ ][ ][ ][ ]</code>):
+<ul>
+<li><code>[ ][ ][ ][ ]</code> (0 dominós);</li>
+<li><code>[==][ ][ ]</code> (1 dominó na posição 1);</li>
+<li><code>[ ][==][ ]</code> (1 dominó na posição 2);</li>
+<li><code>[ ][ ][==]</code> (1 dominó na posição 3);</li>
+<li><code>[==][==]</code> (2 dominós).</li>
+</ul>
+Logo, <span class="math inline">\(f_4 = \mathbf{5}\)</span>.</li>
+<li><strong><span class="math inline">\(n = 5\)</span></strong> (<code>[ ][ ][ ][ ][ ]</code>):
+<ul>
+<li>Com 0 dominós: <code>[ ][ ][ ][ ][ ]</code> (1 forma).</li>
+<li>Com 1 dominó e 3 quadradinhos, o dominó pode estar na 1ª, 2ª, 3ª ou 4ª posição: <code>[==][ ][ ][ ]</code>, <code>[ ][==][ ][ ]</code>, <code>[ ][ ][==][ ]</code> e <code>[ ][ ][ ][==]</code> (4 formas).</li>
+<li>Com 2 dominós e 1 quadradinho, o quadradinho pode ficar no início, no meio ou no fim: <code>[ ][==][==]</code>, <code>[==][ ][==]</code> e <code>[==][==][ ]</code> (3 formas).</li>
+</ul>
+Total: <span class="math inline">\(1 + 4 + 3 = \mathbf{8}\)</span>. Logo, <span class="math inline">\(f_5 = \mathbf{8}\)</span>.</li>
+</ul>
+<p>Os valores <span class="math inline">\(1, 1, 2, 3, 5, 8\)</span> já lembram a sequência de Fibonacci. Falta entender por que isso acontece e como o Triângulo de Pascal entra na história.</p>
+</section>
+<section id="o-argumento-combinatório-dupla-contagem" class="level4">
+<h4 class="anchored" data-anchor-id="o-argumento-combinatório-dupla-contagem">O argumento combinatório (dupla contagem)</h4>
+<p>A conexão aparece quando contamos esse mesmo tabuleiro <span class="math inline">\(1 \times n\)</span> de duas maneiras diferentes, uma técnica clássica chamada <strong>dupla contagem</strong>.</p>
+<p><strong>Contagem 1: olhando para a última peça (gera Fibonacci).</strong> Pegue qualquer preenchimento válido de um tabuleiro de tamanho <span class="math inline">\(n\)</span> e olhe apenas para a ponta direita, a última casinha. Só há duas possibilidades mutuamente exclusivas para o final do tabuleiro:</p>
+<ul>
+<li><strong>Terminou com um quadradinho</strong> (<code>...[ ]</code>): essa peça ocupou a última casa, sobrando à esquerda um tabuleiro de tamanho <span class="math inline">\(n - 1\)</span> para ser preenchido livremente. Existem <span class="math inline">\(f_{n-1}\)</span> maneiras de fazer isso.</li>
+<li><strong>Terminou com um dominó</strong> (<code>...[==]</code>): essa peça ocupou as duas últimas casas, sobrando à esquerda um tabuleiro de tamanho <span class="math inline">\(n - 2\)</span>. Existem <span class="math inline">\(f_{n-2}\)</span> maneiras de fazer isso.</li>
+</ul>
+<p>Somando os dois casos, o total de preenchimentos obedece exatamente à recorrência de Fibonacci:</p>
+<p><span class="math display">\[
+f_n = f_{n-1} + f_{n-2}.
+\]</span></p>
+<p><strong>Contagem 2: agrupando pela quantidade <span class="math inline">\(k\)</span> de dominós (gera a diagonal de Pascal).</strong> Agora contamos os mesmos preenchimentos separando-os pelo número <span class="math inline">\(k\)</span> de dominós usados, com <span class="math inline">\(k\)</span> indo de <span class="math inline">\(0\)</span> até <span class="math inline">\(\lfloor n/2 \rfloor\)</span>:</p>
+<ul>
+<li>Se usamos <span class="math inline">\(k\)</span> dominós, eles ocupam <span class="math inline">\(2k\)</span> casinhas do tabuleiro.</li>
+<li>As casinhas que sobram precisam ser preenchidas com <span class="math inline">\(n - 2k\)</span> quadradinhos.</li>
+<li>Ao todo, temos uma fila com</li>
+</ul>
+<p><span class="math display">\[
+\text{Total de peças} = k + (n - 2k) = \mathbf{n - k} \text{ peças}.
+\]</span></p>
+<p>Para montar o tabuleiro, basta enfileirar essas <span class="math inline">\(n - k\)</span> peças e escolher quais <span class="math inline">\(k\)</span> posições da fila serão ocupadas pelos dominós, pois as demais recebem automaticamente os quadradinhos. O número de maneiras de fazer essa escolha é</p>
+<p><span class="math display">\[
+\binom{n - k}{k}.
+\]</span></p>
+<p>Somando para todas as quantidades possíveis de dominós, obtemos o total de preenchimentos do tabuleiro <span class="math inline">\(1 \times n\)</span>:</p>
+<p><span class="math display">\[
+f_n = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n - k}{k}.
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="Por que as duas contagens se encontram">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Por que as duas contagens se encontram
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Como as duas contagens medem exatamente o mesmo conjunto de configurações do tabuleiro <span class="math inline">\(1 \times n\)</span>, a soma dos coeficientes binomiais na diagonal ascendente do Triângulo de Pascal é necessariamente igual ao número de Fibonacci. Na notação do início desta seção, <span class="math inline">\(f_n = S_{n+1} = F_{n+1}\)</span>, com <span class="math inline">\(f_0 = f_1 = 1\)</span>, que é exatamente a definição da Sequência de Fibonacci.</p>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+
+
+  // ===== DARK MODE TOGGLE NA NAVBAR =====
+
+  var navbar = document.querySelector('.navbar-nav.ms-auto, .navbar-nav.navbar-right, .navbar .navbar-nav:last-child');
+
+  if (!navbar) navbar = document.querySelector('.navbar-collapse .navbar-nav');
+
+
+
+  if (navbar) {
+
+    var li = document.createElement('li');
+
+    li.className = 'nav-item d-flex align-items-center';
+
+    li.style.cssText = 'padding: 0 0.4rem;';
+
+
+
+    li.innerHTML = `
+
+      <label id="theme-switch-label" title="Alternar modo escuro" style="
+
+        display:flex;align-items:center;gap:6px;cursor:pointer;margin:0;
+
+        font-size:0.75rem;color:rgba(255,255,255,0.85);user-select:none;
+
+      ">
+
+        <span id="theme-icon" style="font-size:0.9rem;line-height:1;">&#9790;</span>
+
+        <span style="position:relative;display:inline-block;width:34px;height:18px;">
+
+          <input type="checkbox" id="theme-checkbox" style="opacity:0;width:0;height:0;position:absolute;">
+
+          <span id="theme-slider" style="
+
+            position:absolute;inset:0;border-radius:18px;
+
+            background:#ffffff33;border:1px solid rgba(255,255,255,0.4);
+
+            transition:background 0.3s;cursor:pointer;
+
+          ">
+
+            <span id="theme-knob" style="
+
+              position:absolute;top:2px;left:2px;
+
+              width:12px;height:12px;border-radius:50%;
+
+              background:#ffffff;transition:transform 0.3s;
+
+            "></span>
+
+          </span>
+
+        </span>
+
+      </label>
+
+    `;
+
+
+
+    navbar.appendChild(li);
+
+
+
+    var checkbox = document.getElementById('theme-checkbox');
+
+    var slider   = document.getElementById('theme-slider');
+
+    var knob     = document.getElementById('theme-knob');
+
+    var icon     = document.getElementById('theme-icon');
+
+
+
+    function applyTheme(dark) {
+
+      document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+
+      checkbox.checked = dark;
+
+      knob.style.transform = dark ? 'translateX(16px)' : 'translateX(0)';
+
+      slider.style.background = dark ? '#d2a67999' : '#ffffff33';
+
+      icon.innerHTML = dark ? '&#9728;' : '&#9790;';
+
+      try { localStorage.setItem('quarto-color-scheme', dark ? 'dark' : 'light'); } catch(e) {}
+
+    }
+
+
+
+    var saved = null;
+
+    try { saved = localStorage.getItem('quarto-color-scheme'); } catch(e) {}
+
+    // Tema claro é o padrão; o escuro só é usado se o leitor o escolheu
+
+    applyTheme(saved === 'dark');
+
+
+
+    document.getElementById('theme-switch-label').addEventListener('click', function(e) {
+
+      e.preventDefault();
+
+      applyTheme(!checkbox.checked);
+
+    });
+
+  }
+
+
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2025 L-Stats Blog — Feito com <a href="https://quarto.org">Quarto</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,312 @@
+---
+title: "O Triângulo de Pascal, Combinações e a Sequência de Fibonacci"
+description: "Uma jornada visual e algébrica de como as combinações geram o Triângulo de Pascal, a Relação de Stifel, o Teorema das Colunas e os números de Fibonacci"
+date: 2026-12-03
+categories: [combinatória, matemática]
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+
+### De onde vêm esses números?
+
+Quando a gente olha para o **Triângulo de Pascal** pela primeira vez, ele parece apenas um truque aritmético bonito de somar dois números de cima para achar o de baixo. Mas, na verdade, ele é o retrato exato do processo de **escolha sem ordem**, ou seja, das combinações.
+
+Imagine que temos um conjunto com $n$ objetos distintos, por exemplo $\{A, B, C\}$, e queremos formar subconjuntos de tamanho $k$. Para montar qualquer grupo, percorremos os objetos **um de cada vez** e tomamos uma decisão binária para cada item: **entra no grupo** ou **fica de fora**.
+
+* **Antes de decidir ($n=0, k=0$):** ainda não escolhemos nada. Só existe $1$ estado possível, que é o conjunto vazio $\{\}$. Valor: $\mathbf{1}$.
+* **Decidindo sobre o 1º objeto ($A$):**
+  * Fica de fora ($k=0$): temos $\{\}$ ($\mathbf{1}$ maneira).
+  * Entra ($k=1$): temos $\{A\}$ ($\mathbf{1}$ maneira).
+* **Decidindo sobre o 2º objeto ($B$):**
+  * Para $k=0$: mantemos apenas o vazio $\{\}$ ($\mathbf{1}$ maneira).
+  * Para $k=1$: pegamos os grupos que já tinham $1$ elemento ($\{A\}$) e **não colocamos** $B$, **OU** pegamos o vazio ($\{\}$) e **colocamos** $B$ ($\{B\}$). Total: $1 + 1 = \mathbf{2}$ maneiras.
+  * Para $k=2$: pegamos $\{A\}$ e colocamos $B$ ($\{A, B\}$) ($\mathbf{1}$ maneira).
+
+::: {.callout-note title="Caminhos na grade e combinações"}
+Cada célula na **Linha** $n$ e **Coluna** $k$ do triângulo guarda exatamente o coeficiente binomial $\binom{n}{k} = \frac{n!}{k!(n-k)!}$.
+
+Se alinharmos o triângulo à esquerda em uma malha quadrada, $\binom{n}{k}$ conta de quantas maneiras diferentes conseguimos sair do topo $(0,0)$ e chegar até a célula $(n,k)$ dando $n$ passos no total, onde **descer reto** significa *não escolher o item* e **descer na diagonal direita** significa *escolher o item*. Como temos $n$ passos e precisamos dar exatamente $k$ passos para a direita, existem $\binom{n}{k}$ caminhos possíveis.
+:::
+
+### As duas formas de enxergar o Triângulo
+
+#### 1. Forma Piramidal (Simétrica)
+
+Essa visualização destaca a simetria dos complementares $\binom{n}{k} = \binom{n}{n-k}$ e mostra cada elemento interno como a soma dos dois vizinhos imediatamente acima dele.
+
+Escrito em termos das combinações, o triângulo é exatamente isto: a posição $k$ da linha $n$ guarda $\binom{n}{k}$.
+
+$$
+\begin{array}{rc}
+\text{Linha } 0: & \binom{0}{0} \\[0.8em]
+\text{Linha } 1: & \binom{1}{0} \quad \binom{1}{1} \\[0.8em]
+\text{Linha } 2: & \binom{2}{0} \quad \binom{2}{1} \quad \binom{2}{2} \\[0.8em]
+\text{Linha } 3: & \binom{3}{0} \quad \binom{3}{1} \quad \binom{3}{2} \quad \binom{3}{3} \\[0.8em]
+\text{Linha } 4: & \binom{4}{0} \quad \binom{4}{1} \quad \binom{4}{2} \quad \binom{4}{3} \quad \binom{4}{4} \\[0.8em]
+\text{Linha } 5: & \binom{5}{0} \quad \binom{5}{1} \quad \binom{5}{2} \quad \binom{5}{3} \quad \binom{5}{4} \quad \binom{5}{5} \\[0.8em]
+\vdots & \vdots \\[0.8em]
+\text{Linha } n: & \binom{n}{0} \quad \binom{n}{1} \quad \cdots \quad \binom{n}{n-1} \quad \binom{n}{n}
+\end{array}
+$$
+
+Nessa forma, três propriedades ficam visíveis:
+
+* **Bordas iguais a $1$:** $\binom{n}{0} = \binom{n}{n} = 1$, o primeiro e o último termo de cada linha.
+* **Simetria:** $\binom{n}{k} = \binom{n}{n-k}$, que torna cada linha igual lida de trás para frente.
+* **Regra de construção:** cada termo interno é a soma dos dois acima dele, $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$, a Relação de Stifel que veremos adiante.
+
+Calculando cada combinação, obtemos os números do triângulo:
+
+```text
+Linha 0:                       1
+Linha 1:                     1   1
+Linha 2:                   1   2   1
+Linha 3:                 1   3   3   1
+Linha 4:               1   4   6   4   1
+Linha 5:             1   5  10  10   5   1
+Linha 6:           1   6  15  20  15   6   1
+Linha 7:         1   7  21  35  35  21   7   1
+Linha 8:       1   8  28  56  70  56  28   8   1
+Linha 9:     1   9  36  84 126 126  84  36   9   1
+Linha 10:  1  10  45 120 210 252 210 120  45  10   1
+```
+
+#### 2. Forma Tabular (Alinhada à Esquerda)
+
+Aqui organizamos os coeficientes por linha $n$ e coluna $k$, o que facilita muito na hora de enxergar as somas de colunas e as diagonais de Fibonacci:
+
+```text
+n \ k |   0    1    2    3    4    5    6    7    8    9   10
+------+-------------------------------------------------------
+  0   |   1
+  1   |   1    1
+  2   |   1    2    1
+  3   |   1    3    3    1
+  4   |   1    4    6    4    1
+  5   |   1    5   10   10    5    1
+  6   |   1    6   15   20   15    6    1
+  7   |   1    7   21   35   35   21    7    1
+  8   |   1    8   28   56   70   56   28    8    1
+  9   |   1    9   36   84  126  126   84   36    9    1
+ 10   |   1   10   45  120  210  252  210  120   45   10    1
+```
+
+---
+
+### A Relação de Stifel: garantindo cada linha a partir das anteriores
+
+O motor que garante que todo número interno da linha $n$ seja formado exclusivamente pela soma dos dois vizinhos da linha $n - 1$ é a **Relação de Stifel**:
+
+$$
+\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}
+$${#eq-stifel}
+
+#### Visualizando na prática
+
+Pegue o número **6** no meio da **Linha 4**, na posição $k = 2$ ($\binom{4}{2} = 6$). Os dois números imediatamente acima dele estão na **Linha 3**, nas posições $k = 1$ ($\binom{3}{1} = 3$) e $k = 2$ ($\binom{3}{2} = 3$):
+
+```text
+Linha 3:                 1   3   3   1       <-- acima dele: 3 e 3
+                            \ /
+Linha 4:               1   4  [6]  4   1     <-- ele é: 3 + 3 = 6
+```
+
+#### Provando algebricamente (abrindo os fatoriais)
+
+Para mostrar que isso vale sempre, basta abrir a definição $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ nos dois termos do lado direito de ([-@eq-stifel]) e colocar o denominador comum $k!(n-k)!$:
+
+$$
+\begin{aligned}
+\binom{n-1}{k-1} + \binom{n-1}{k} &= \frac{(n-1)!}{(k-1)!(n-k)!} + \frac{(n-1)!}{k!(n-k-1)!} \\
+&= \frac{(n-1)! \cdot k}{k!(n-k)!} + \frac{(n-1)! \cdot (n-k)}{k!(n-k)!} \\
+&= \frac{(n-1)! \big[k + (n - k)\big]}{k!(n-k)!} \\
+&= \frac{n \cdot (n-1)!}{k!(n-k)!} \\
+&= \frac{n!}{k!(n-k)!} = \binom{n}{k}.
+\end{aligned}
+$$
+
+::: {.callout-tip title="O argumento combinatório por trás de Stifel"}
+Imagine que temos $n$ pessoas e queremos formar uma comissão de $k$ pessoas. Escolha uma pessoa específica, digamos o **Ramon**, e separe todas as comissões possíveis em dois casos mutuamente exclusivos:
+
+1. **Comissões em que o Ramon entra:** como $1$ vaga já é dele, precisamos escolher os outros $k - 1$ membros dentre as $n - 1$ pessoas restantes. Temos $\binom{n-1}{k-1}$ maneiras.
+2. **Comissões em que o Ramon fica de fora:** precisamos escolher todos os $k$ membros dentre as $n - 1$ pessoas restantes. Temos $\binom{n-1}{k}$ maneiras.
+
+Somando os dois casos, obtemos $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$. Como as bordas são sempre $1$ ($\binom{n}{0} = \binom{n}{n} = 1$), essa regra constrói o triângulo inteiro por indução.
+:::
+
+---
+
+### O Teorema das Colunas (Identidade do Taco de Hóquei)
+
+Outra propriedade bem elegante aparece quando somamos os elementos de uma mesma coluna $k$, descendo desde o topo da coluna (linha $k$) até uma linha $n$ qualquer:
+
+$$
+\sum_{i=k}^{n} \binom{i}{k} = \binom{k}{k} + \binom{k+1}{k} + \binom{k+2}{k} + \cdots + \binom{n}{k} = \binom{n+1}{k+1}
+$${#eq-colunas}
+
+Na forma tabular alinhada à esquerda, a soma desce reto pela coluna $k$ e "dobra" uma casa na diagonal para a direita (linha $n+1$, coluna $k+1$), desenhando um **taco de hóquei**. É daí que vem o nome da identidade: a figura abaixo destaca esse desenho no próprio triângulo, com o "cabo" formado pelos termos somados ao longo da coluna e a "lâmina" no resultado, uma casa à direita e uma linha abaixo.
+
+![Identidade do taco de hóquei no Triângulo de Pascal: a soma dos termos da coluna é igual ao elemento que "dobra" na diagonal.](HockeyStick.jpg){fig-align="center" width=60% fig-alt="Triângulo de Pascal com os termos de uma coluna destacados e o resultado da soma na diagonal, formando o desenho de um taco de hóquei."}
+
+Por exemplo, somando os termos da **Coluna** $k = 2$ da linha $2$ até a linha $5$:
+
+$$
+\binom{2}{2} + \binom{3}{2} + \binom{4}{2} + \binom{5}{2} = 1 + 3 + 6 + 10 = \mathbf{20} = \binom{6}{3}.
+$$
+
+#### Prova por soma telescópica
+
+Para provar ([-@eq-colunas]), pegamos a Relação de Stifel ([-@eq-stifel]) fazemos a substituição do índice $n$ por $i+1$ e $k$ por $k+1.$ 
+Depois, isolamos o segundo termo para escrever qualquer binomial como uma diferença:
+
+$$
+\binom{i}{k} = \binom{i+1}{k+1} - \binom{i}{k+1}.
+$$
+
+Agora aplicamos essa reescrita em cada parcela da soma da coluna (lembrando que, para o primeiro termo $i = k$, vale $\binom{k}{k} = 1 = \binom{k+1}{k+1}$):
+
+$$
+\begin{aligned}
+\sum_{i=k}^{n} \binom{i}{k} &= \binom{k}{k} + \binom{k+1}{k} + \binom{k+2}{k} + \cdots + \binom{n}{k} \\
+&= \binom{k+1}{k+1} + \left[\binom{k+2}{k+1} - \binom{k+1}{k+1}\right] + \left[\binom{k+3}{k+1} - \binom{k+2}{k+1}\right] + \cdots + \left[\binom{n+1}{k+1} - \binom{n}{k+1}\right].
+\end{aligned}
+$$
+
+Perceba o cancelamento telescópico acontecendo termo a termo: $\binom{k+1}{k+1}$ corta com $-\binom{k+1}{k+1}$, depois $\binom{k+2}{k+1}$ corta com $-\binom{k+2}{k+1}$, e assim vai até $-\binom{n}{k+1}$. Sobra intacto apenas o último termo positivo:
+
+$$
+\sum_{i=k}^{n} \binom{i}{k} = \binom{n+1}{k+1}.
+$$
+
+---
+
+### Como a Sequência de Fibonacci emerge das combinações
+
+Se olharmos para o Triângulo de Pascal na **forma tabular alinhada à esquerda** e traçarmos diagonais ascendentes a $45^\circ$, começando na coluna $k = 0$ da linha $n$, subindo **1 linha** e avançando **1 coluna para a direita** a cada passo, a soma dos coeficientes binomiais atravessados gera exatamente a **Sequência de Fibonacci**:
+
+$$
+S_{n+1} = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n - k}{k} = \binom{n}{0} + \binom{n-1}{1} + \binom{n-2}{2} + \cdots = F_{n+1}
+$${#eq-fibonacci}
+
+A figura abaixo mostra essas diagonais traçadas sobre o triângulo alinhado à esquerda. Os números atravessados por cada diagonal, quando somados, resultam em um número de Fibonacci.
+
+![Os números de Fibonacci emergindo das diagonais ascendentes do Triângulo de Pascal alinhado à esquerda.](pascal-alinhado.png){fig-align="center" width=60% fig-alt="Triângulo de Pascal alinhado à esquerda com diagonais ascendentes destacadas, cujas somas formam a sequência de Fibonacci."}
+
+Acompanhando as primeiras diagonais:
+
+* **$n = 0$:** $\binom{0}{0} = \mathbf{1} = F_1$
+* **$n = 1$:** $\binom{1}{0} = \mathbf{1} = F_2$
+* **$n = 2$:** $\binom{2}{0} + \binom{1}{1} = 1 + 1 = \mathbf{2} = F_3$
+* **$n = 3$:** $\binom{3}{0} + \binom{2}{1} = 1 + 2 = \mathbf{3} = F_4$
+* **$n = 4$:** $\binom{4}{0} + \binom{3}{1} + \binom{2}{2} = 1 + 3 + 1 = \mathbf{5} = F_5$
+* **$n = 5$:** $\binom{5}{0} + \binom{4}{1} + \binom{3}{2} = 1 + 4 + 3 = \mathbf{8} = F_6$
+* **$n = 15$:** $\binom{15}{0} + \binom{14}{1} + \binom{13}{2} + \cdots + \binom{8}{7} = 1 + 14 + 78 + 220 + 330 + 252 + 84 + 8 = \mathbf{987} = F_{16}$
+
+#### Provando que $S_{n+1} = S_n + S_{n-1}$ via Stifel
+
+Para ver de onde surge a recorrência de Fibonacci, pegamos a soma $S_{n+1}$ em ([-@eq-fibonacci]), separamos o primeiro termo ($\binom{n}{0} = \binom{n-1}{0} = 1$) e abrimos cada termo seguinte usando a Relação de Stifel ([-@eq-stifel]):
+
+$$
+\binom{n-k}{k} = \binom{n-1-k}{k} + \binom{n-1-k}{k-1}.
+$$
+
+Substituindo na soma:
+
+$$
+\begin{aligned}
+S_{n+1} &= \binom{n}{0} + \sum_{k=1}^{\lfloor n/2 \rfloor} \binom{n-k}{k} \\
+&= \binom{n-1}{0} + \sum_{k=1}^{\lfloor n/2 \rfloor} \left[ \binom{n-1-k}{k} + \binom{n-1-k}{k-1} \right].
+\end{aligned}
+$$
+
+Agora separamos em duas somas e reindexamos a segunda parcela fazendo $j = k - 1$:
+
+$$
+\begin{aligned}
+S_{n+1} &= \underbrace{\left[ \binom{n-1}{0} + \sum_{k=1}^{\lfloor (n-1)/2 \rfloor} \binom{(n-1)-k}{k} \right]}_{=\, S_n} + \underbrace{\left[ \sum_{j=0}^{\lfloor (n-2)/2 \rfloor} \binom{(n-2)-j}{j} \right]}_{=\, S_{n-1}} \\
+&= S_n + S_{n-1}.
+\end{aligned}
+$$
+
+*(Nota: quando $n$ é par, o último termo da primeira soma tem $\binom{n/2 - 1}{n/2} = 0$, o que ajusta o limite superior exatamente para $\lfloor (n-1)/2 \rfloor$.)*
+
+---
+
+### Fibonacci sem álgebra: cobrindo um tabuleiro com peças
+
+Existe uma forma de ver a sequência de Fibonacci surgindo do Triângulo de Pascal sem fazer nenhuma conta de álgebra. Imagine uma tira com $n$ casinhas em fila, `[ ][ ][ ]...[ ]`, e apenas dois tipos de peças:
+
+* **Quadradinho** ($1 \times 1$): cobre 1 casinha, `[ ]`.
+* **Dominó** ($1 \times 2$): cobre 2 casinhas vizinhas, `[==]`.
+
+![Tabuleiro $1 \times n$ coberto com quadradinhos e dominós.](tabuleiro_1xn.jpg){fig-align="center" width=80% fig-alt="Tabuleiro 1 por n coberto com quadradinhos de uma casa e dominós de duas casas."}
+
+#### O encaixe passo a passo
+
+Chamemos de $f_n$ o número total de maneiras de preencher uma tira de tamanho $n$. Vamos contar de $n = 0$ até $n = 5$:
+
+* **$n = 0$** (tira vazia): existe $1$ maneira, que é não colocar nenhuma peça. Logo, $f_0 = \mathbf{1}$.
+* **$n = 1$** (`[ ]`): só cabe um quadradinho. Logo, $f_1 = \mathbf{1}$.
+* **$n = 2$** (`[ ][ ]`): podemos usar dois quadradinhos, `[ ][ ]`, ou um dominó, `[==]`. Logo, $f_2 = \mathbf{2}$.
+* **$n = 3$** (`[ ][ ][ ]`): as maneiras são `[ ][ ][ ]`, `[==][ ]` e `[ ][==]`. Logo, $f_3 = \mathbf{3}$.
+* **$n = 4$** (`[ ][ ][ ][ ]`):
+  * `[ ][ ][ ][ ]` (0 dominós);
+  * `[==][ ][ ]` (1 dominó na posição 1);
+  * `[ ][==][ ]` (1 dominó na posição 2);
+  * `[ ][ ][==]` (1 dominó na posição 3);
+  * `[==][==]` (2 dominós).
+
+  Logo, $f_4 = \mathbf{5}$.
+* **$n = 5$** (`[ ][ ][ ][ ][ ]`):
+  * Com 0 dominós: `[ ][ ][ ][ ][ ]` (1 forma).
+  * Com 1 dominó e 3 quadradinhos, o dominó pode estar na 1ª, 2ª, 3ª ou 4ª posição: `[==][ ][ ][ ]`, `[ ][==][ ][ ]`, `[ ][ ][==][ ]` e `[ ][ ][ ][==]` (4 formas).
+  * Com 2 dominós e 1 quadradinho, o quadradinho pode ficar no início, no meio ou no fim: `[ ][==][==]`, `[==][ ][==]` e `[==][==][ ]` (3 formas).
+
+  Total: $1 + 4 + 3 = \mathbf{8}$. Logo, $f_5 = \mathbf{8}$.
+
+Os valores $1, 1, 2, 3, 5, 8$ já lembram a sequência de Fibonacci. Falta entender por que isso acontece e como o Triângulo de Pascal entra na história.
+
+#### O argumento combinatório (dupla contagem)
+
+A conexão aparece quando contamos esse mesmo tabuleiro $1 \times n$ de duas maneiras diferentes, uma técnica clássica chamada **dupla contagem**.
+
+**Contagem 1: olhando para a última peça (gera Fibonacci).**
+Pegue qualquer preenchimento válido de um tabuleiro de tamanho $n$ e olhe apenas para a ponta direita, a última casinha. Só há duas possibilidades mutuamente exclusivas para o final do tabuleiro:
+
+* **Terminou com um quadradinho** (`...[ ]`): essa peça ocupou a última casa, sobrando à esquerda um tabuleiro de tamanho $n - 1$ para ser preenchido livremente. Existem $f_{n-1}$ maneiras de fazer isso.
+* **Terminou com um dominó** (`...[==]`): essa peça ocupou as duas últimas casas, sobrando à esquerda um tabuleiro de tamanho $n - 2$. Existem $f_{n-2}$ maneiras de fazer isso.
+
+Somando os dois casos, o total de preenchimentos obedece exatamente à recorrência de Fibonacci:
+
+$$
+f_n = f_{n-1} + f_{n-2}.
+$$
+
+**Contagem 2: agrupando pela quantidade $k$ de dominós (gera a diagonal de Pascal).**
+Agora contamos os mesmos preenchimentos separando-os pelo número $k$ de dominós usados, com $k$ indo de $0$ até $\lfloor n/2 \rfloor$:
+
+* Se usamos $k$ dominós, eles ocupam $2k$ casinhas do tabuleiro.
+* As casinhas que sobram precisam ser preenchidas com $n - 2k$ quadradinhos.
+* Ao todo, temos uma fila com
+
+$$
+\text{Total de peças} = k + (n - 2k) = \mathbf{n - k} \text{ peças}.
+$$
+
+Para montar o tabuleiro, basta enfileirar essas $n - k$ peças e escolher quais $k$ posições da fila serão ocupadas pelos dominós, pois as demais recebem automaticamente os quadradinhos. O número de maneiras de fazer essa escolha é
+
+$$
+\binom{n - k}{k}.
+$$
+
+Somando para todas as quantidades possíveis de dominós, obtemos o total de preenchimentos do tabuleiro $1 \times n$:
+
+$$
+f_n = \sum_{k=0}^{\lfloor n/2 \rfloor} \binom{n - k}{k}.
+$$
+
+::: {.callout-important title="Por que as duas contagens se encontram"}
+Como as duas contagens medem exatamente o mesmo conjunto de configurações do tabuleiro $1 \times n$, a soma dos coeficientes binomiais na diagonal ascendente do Triângulo de Pascal é necessariamente igual ao número de Fibonacci. Na notação do início desta seção, $f_n = S_{n+1} = F_{n+1}$, com $f_0 = f_1 = 1$, que é exatamente a definição da Sequência de Fibonacci.
+:::

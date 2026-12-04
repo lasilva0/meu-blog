@@ -13,7 +13,7 @@ format:
 
 No estudo da análise combinatória e do Triângulo de Pascal, duas identidades formam a base para praticamente todas as manipulações envolvendo coeficientes binomiais: a **Relação de Stifel** e a **Identidade de Vandermonde**. 
 
-Neste texto, exploramos ambas sob três óticas complementares: a **manipulação algébrica direta** (tanto na ida quanto na volta), a **abordagem via polinômios (funções geradoras)** e o **argumento combinatório (contagem dupla)** — construindo a intuição passo a passo de como particionar conjuntos para contar subconjuntos sem repetição nem omissão.
+Neste texto, exploramos ambas sob três óticas complementares: a **manipulação algébrica direta** (tanto na ida quanto na volta), a **abordagem via polinômios (funções geradoras)** e o **argumento combinatório (contagem dupla)**, construindo a intuição passo a passo de como particionar conjuntos para contar subconjuntos sem repetição nem omissão.
 
 ---
 
@@ -145,7 +145,7 @@ Ignorando qualquer distinção entre os elementos, queremos selecionar $k$ objet
 $$\binom{n}{k}$$
 
 #### Contagem 2: Particionando em casos disjuntos (Lado Direito)
-Agora, destacamos um elemento específico e fixo de $A$ — digamos, o elemento **$x_n$**.
+Agora, destacamos um elemento específico e fixo de $A$, digamos o elemento **$x_n$**.
 
 ::: {.callout-tip}
 ## Entendendo o papel do elemento fixo $x_n$
@@ -156,13 +156,13 @@ Com isso, reduzimos um problema de tamanho $n$ para dois subproblemas menores de
 
 Qualquer subconjunto de $k$ elementos formado a partir de $A$ cai obrigatoriamente em **uma, e apenas uma**, de duas situações:
 
-1. **Caso 1 — O elemento $x_n$ ESTÁ no subconjunto escolhido:**
+1. **Caso 1: o elemento $x_n$ ESTÁ no subconjunto escolhido:**
    * Como $x_n$ já ocupa uma das $k$ vagas do grupo, o grupo tem a estrutura:
      $$\{\underbrace{\text{ \_\_ }, \text{ \_\_ }, \dots, \text{ \_\_ }}_{k - 1 \text{ vagas livres}}, \mathbf{x_n}\}$$
    * Falta preencher apenas **$k - 1$ vagas livres**, escolhendo entre os **$n - 1$ elementos restantes** em $A \setminus \{x_n\}$.
    * Número de maneiras de fazer isso: $\binom{n-1}{k-1}$.
 
-2. **Caso 2 — O elemento $x_n$ NÃO ESTÁ no subconjunto escolhido:**
+2. **Caso 2: o elemento $x_n$ NÃO ESTÁ no subconjunto escolhido:**
    * Como $x_n$ foi excluído, todas as **$k$ vagas** ainda precisam ser preenchidas.
    * Todos os $k$ elementos devem ser escolhidos dentre os **$n - 1$ elementos restantes** em $A \setminus \{x_n\}$.
    * Número de maneiras de fazer isso: $\binom{n-1}{k}$.

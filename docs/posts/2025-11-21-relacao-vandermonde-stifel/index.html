@@ -380,7 +380,7 @@ window.Quarto = {
 <section id="introdução" class="level2">
 <h2 class="anchored" data-anchor-id="introdução">Introdução</h2>
 <p>No estudo da análise combinatória e do Triângulo de Pascal, duas identidades formam a base para praticamente todas as manipulações envolvendo coeficientes binomiais: a <strong>Relação de Stifel</strong> e a <strong>Identidade de Vandermonde</strong>.</p>
-<p>Neste texto, exploramos ambas sob três óticas complementares: a <strong>manipulação algébrica direta</strong> (tanto na ida quanto na volta), a <strong>abordagem via polinômios (funções geradoras)</strong> e o <strong>argumento combinatório (contagem dupla)</strong> — construindo a intuição passo a passo de como particionar conjuntos para contar subconjuntos sem repetição nem omissão.</p>
+<p>Neste texto, exploramos ambas sob três óticas complementares: a <strong>manipulação algébrica direta</strong> (tanto na ida quanto na volta), a <strong>abordagem via polinômios (funções geradoras)</strong> e o <strong>argumento combinatório (contagem dupla)</strong>, construindo a intuição passo a passo de como particionar conjuntos para contar subconjuntos sem repetição nem omissão.</p>
 <hr>
 </section>
 <section id="a-relação-de-stifel" class="level2">
@@ -473,7 +473,7 @@ window.Quarto = {
 </section>
 <section id="contagem-2-particionando-em-casos-disjuntos-lado-direito" class="level4">
 <h4 class="anchored" data-anchor-id="contagem-2-particionando-em-casos-disjuntos-lado-direito">Contagem 2: Particionando em casos disjuntos (Lado Direito)</h4>
-<p>Agora, destacamos um elemento específico e fixo de <span class="math inline">\(A\)</span> — digamos, o elemento <strong><span class="math inline">\(x_n\)</span></strong>.</p>
+<p>Agora, destacamos um elemento específico e fixo de <span class="math inline">\(A\)</span>, digamos o elemento <strong><span class="math inline">\(x_n\)</span></strong>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -490,13 +490,13 @@ window.Quarto = {
 </div>
 <p>Qualquer subconjunto de <span class="math inline">\(k\)</span> elementos formado a partir de <span class="math inline">\(A\)</span> cai obrigatoriamente em <strong>uma, e apenas uma</strong>, de duas situações:</p>
 <ol type="1">
-<li><strong>Caso 1 — O elemento <span class="math inline">\(x_n\)</span> ESTÁ no subconjunto escolhido:</strong>
+<li><strong>Caso 1: o elemento <span class="math inline">\(x_n\)</span> ESTÁ no subconjunto escolhido:</strong>
 <ul>
 <li>Como <span class="math inline">\(x_n\)</span> já ocupa uma das <span class="math inline">\(k\)</span> vagas do grupo, o grupo tem a estrutura: <span class="math display">\[\{\underbrace{\text{ \_\_ }, \text{ \_\_ }, \dots, \text{ \_\_ }}_{k - 1 \text{ vagas livres}}, \mathbf{x_n}\}\]</span></li>
 <li>Falta preencher apenas <strong><span class="math inline">\(k - 1\)</span> vagas livres</strong>, escolhendo entre os <strong><span class="math inline">\(n - 1\)</span> elementos restantes</strong> em <span class="math inline">\(A \setminus \{x_n\}\)</span>.</li>
 <li>Número de maneiras de fazer isso: <span class="math inline">\(\binom{n-1}{k-1}\)</span>.</li>
 </ul></li>
-<li><strong>Caso 2 — O elemento <span class="math inline">\(x_n\)</span> NÃO ESTÁ no subconjunto escolhido:</strong>
+<li><strong>Caso 2: o elemento <span class="math inline">\(x_n\)</span> NÃO ESTÁ no subconjunto escolhido:</strong>
 <ul>
 <li>Como <span class="math inline">\(x_n\)</span> foi excluído, todas as <strong><span class="math inline">\(k\)</span> vagas</strong> ainda precisam ser preenchidas.</li>
 <li>Todos os <span class="math inline">\(k\)</span> elementos devem ser escolhidos dentre os <strong><span class="math inline">\(n - 1\)</span> elementos restantes</strong> em <span class="math inline">\(A \setminus \{x_n\}\)</span>.</li>
