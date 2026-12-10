@@ -52,5 +52,20 @@
   },
   "posts/2025-12-03-triangulo-pascal-fibonacci/index.qmd": {
     "index.html": "6d27dcd5"
+  },
+  "posts/2026-12-04-teorema-de-gauss-markov/index.qmd": {
+    "index.html": "708fbcaa"
+  },
+  "posts/2026-12-04-regressao-linear-simples/index.qmd": {
+    "index.html": "b68de2e8"
+  },
+  "posts/2026-12-05-regressao-linear-forma-matricial/index.qmd": {
+    "index.html": "d7b3c10f"
+  },
+  "posts/2026-12-06-propriedades-estimadores-minimos-quadrados/index.qmd": {
+    "index.html": "09151a03"
+  },
+  "posts/2026-12-07-funcao-custo-convexidade/index.qmd": {
+    "index.html": "466a30a6"
   }
 }

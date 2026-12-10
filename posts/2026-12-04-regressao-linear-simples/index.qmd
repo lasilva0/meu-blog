@@ -1,0 +1,277 @@
+---
+title: "Regressão linear simples: o modelo e os estimadores de mínimos quadrados"
+description: "O modelo, seus pressupostos e a dedução dos estimadores de mínimos quadrados"
+date: 2026-12-04
+categories: [estatística]
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+
+{{< include /_macros.qmd >}}
+
+### O modelo de regressão linear simples
+
+O modelo de regressão linear simples é dado por 
+
+$$
+y_i = \beta_0 + \beta_1x_i + e_i, \,\, i = 1,2,\ldots,n. 
+$$
+
+Note que é a equação de uma reta em que $\beta_0$ representa o **coeficiente linear** da reta,
+que de forma bem simplificada, é o que define a posição da reta no plano cartesiano (mais pra cima, 
+mais pra baixo). Também é conhecido como *intercepto* por ser o valor que intercepta o eixo $y$ quando
+$x = 0$. Temos também o $\beta_1$ que representa o **coeficiente angular** da reta, que é 
+a inclinação dessa reta. A variável $x$ é conhecida como variável explicativa, ou *preditora* (porque explica o que acontece
+com $y$) e a variável $y$ é conhecida como *variável resposta*, ou simplesmente *dependente*. Também temos 
+$e_i$ representando uma **fonte de variação** natural do modelo, especificamente, 
+
+$$
+e_i \sim (0, \sigma^2), \,\, i = 1,2,\ldots,n. 
+$$
+
+::: {.callout-note collapse="false"}
+## Nota: Um outro nome para $e_i$
+
+Em outras áreas, como as engenharias, o processamento de sinais e a análise de séries 
+temporais, uma sequência $e_i \sim (0,\sigma^2)$ de variáveis não correlacionadas é 
+chamada de ruído branco, com a notação
+
+$$
+e_i \sim RB(0, \sigma^2).
+$$
+
+O nome vem da luz branca, que mistura todas as frequências, e o ruído branco tem o mesmo 
+comportamento: todas as frequências contribuem com a mesma potência. 
+Um exemplo é o chuvisco das TVs analógicas quando o sinal se perde, que é uma boa 
+aproximação de ruído branco. Sons desse tipo também são usados para mascarar ruídos 
+externos e ajudar no sono, mas a evidência de que funcionam é fraca (eu duvido muito rsrs).
+:::
+
+Essa notação diz que $e_i$ segue uma sequência de variáveis aleatórias com média zero e variância
+constante $\sigma^2$. É comum assumir que essa sequência de v.a's segue uma distribuição normal 
+de mesma média e variância, i.e., $e_i \sim N(0, \sigma^2)$. Sobre este modelo, precisamos
+assumir alguns pressupostos:  
+
+- **(i) A função é linear nos parâmetros**: não podemos ter $\sqrt{\beta_0}$, $\log(\beta_1)$ 
+  e outras funções que não sejam lineares. 
+
+- **(ii) Os valores de $x$ são fixos e conhecidos**: é um pressuposto para a utilização 
+  desses modelos, mas existem modelos em que $x$ pode ser aleatório. A teoria muda um pouco 
+  ao considerar essa abordagem, mas é totalmente possível. Nesse texto consideramos que $x$ é fixo e conhecido,
+  isto é, que conhecemos antecipadamente os valores de $x_i$. 
+
+- **(iii) Esperança, variância e covariância da fonte de variação**: são dados respectivamente por
+
+  $$
+  \E(e_i) = 0, \,\,\, \Var(e_i) = \sigma^2, \,\,\, \forall i, i = 1,2,\ldots,n.
+  $$
+
+  Vale também que a covariância para $i \neq j$ entre $e_i$ e $e_j$ é  
+
+  $$
+  \Cov(e_i, e_j) = 0, \,\, i \neq j. 
+  $$
+
+  Essa pressuposição nos diz que a fonte de variação quando selecionamos dois componentes dela
+  são não-correlacionados. 
+
+::: {.callout-note collapse="false"}
+## Nota: Um pouco de contexto histórico sobre regressão
+
+As origens da regressão linear estão na astronomia, e a palavra "regressão" só 
+apareceu bem depois. No século XVIII, astrônomos e geodesistas tinham um problema 
+recorrente. Faziam mais medições do que parâmetros a estimar, e as medições, por 
+serem imperfeitas, nunca concordavam entre si. Tobias Mayer, ao estudar o movimento
+da Lua, Roger Boscovich, ao investigar a forma da Terra, e depois Laplace 
+propuseram maneiras de combinar essas observações. Todas buscavam um valor
+único que representasse bem os dados, mas nenhuma chegava ao critério que 
+hoje chamamos de mínimos quadrados.
+
+O episódio mais conhecido dessa história aconteceu em 1801. Em 1º de janeiro, 
+Giuseppe Piazzi descobriu Ceres, hoje classificado como planeta-anão, e o 
+acompanhou por cerca de quarenta dias, até o objeto desaparecer atrás do brilho do Sol.
+Com tão poucas observações, todas com algum erro, ninguém sabia onde procurá-lo de 
+novo. Carl Friedrich Gauss, então com 24 anos, calculou a órbita a partir desses 
+dados e previu a posição em que Ceres reapareceria. Ele foi reencontrado perto do 
+ponto indicado, ainda no fim daquele ano. Gauss afirmou mais tarde que já usava 
+mínimos quadrados desde 1795, mas só publicou o método em 1809, na *Theoria Motus
+Corporum Coelestium*. Nessa obra, ele mostrou que, se os erros de medição seguem a 
+distribuição normal, a estimativa mais verossímil é justamente a que minimiza a soma 
+dos quadrados dos desvios.
+
+A autoria do método rendeu uma disputa. Adrien-Marie Legendre o havia publicado em 
+1805, num apêndice sobre órbitas de cometas, e foi ele quem lhe deu o nome de *méthode
+des moindres carrés*. Legendre se ofendeu com a reivindicação de Gauss, e o debate 
+de prioridade ficou famoso. Robert Adrain, nos Estados Unidos, também chegou ao 
+método de forma independente, em 1808. O crédito costuma ser dividido: Legendre pela
+primeira publicação, e Gauss pelo uso anterior e pela justificativa probabilística.
+Em 1821 e 1823, na *Theoria Combinationis Observationum*, Gauss deu uma segunda 
+justificativa, que não depende da normalidade dos erros. Entre todos os estimadores lineares 
+não viesados, o de mínimos quadrados é o de menor variância. 
+Esse é o núcleo do que hoje se conhece como teorema de Gauss-Markov. 
+Markov retomou o resultado em seu livro de probabilidade de 1900, 
+e Aitken o generalizou em 1935 para erros correlacionados.
+
+Já o nome "regressão" vem da biologia, não da astronomia. Na década de 1880, 
+Francis Galton estudou a altura de pais e filhos e notou que filhos de pais muito 
+altos tendiam a ser mais baixos que os pais, enquanto filhos de pais muito baixos 
+tendiam a ser mais altos. Chamou esse fenômeno de "regressão à mediocridade", o que
+hoje chamamos de regressão à média. Karl Pearson e George Udny Yule, entre 1896 e 1897,
+ligaram a ideia de Galton aos mínimos quadrados de Gauss e Legendre. Nasceu assim a 
+regressão tal como a usamos, com a técnica vinda da astronomia e o nome vindo da 
+genética. Na década de 1920, Ronald Fisher consolidou a inferência estatística sobre 
+esses modelos.
+:::
+
+### Estimando os parâmetros $\beta_0$ e $\beta_1$ 
+
+Dado um conjunto de $n$ pontos, nosso interesse consiste em traçar a reta de regressão
+linear que melhor se ajuste a esses pontos. Essa reta pode passar de infinitas maneiras
+entre esse conjunto de pontos, então qual seria a melhor reta de regressão possível? 
+Precisamos pensar em algum critério que seja satisfatório e para isso criamos a função
+custo que é a diferença entre o valor observado da variável resposta $y_i$ e o valor
+esperado $\beta_0 + \beta_1 x_i$.
+
+::: {.callout-tip title="A reta de regressão como um valor esperado" collapse="false"}
+
+Podemos visualizar a reta de regressão como o valor esperado 
+
+$$
+\E(Y | X = x_i) = \beta_0 + \beta_1 x_i. 
+$$
+
+Aqui lê-se: o valor esperado de $Y$ dado um valor $X = x_i$ conhecido. 
+:::
+
+No entanto, essa diferença entre o valor $y_i$ observado e o valor esperado dado algum $x_i$
+pode ter sinais negativos e positivos. Convém tornar essa diferença ao quadrado, ou seja, 
+$(y_i - (\beta_0 + \beta_1x_i))^2$. Ao somarmos todas as diferenças temos uma função que 
+denotaremos por 
+
+$$
+S(\beta_0, \beta_1) = \sum_{i=1}^{n} (y_i - \beta_0 - \beta_1x_i)^2. 
+$$
+
+Essa função soma cada uma dessas diferenças ao quadrado. O objetivo aqui é 
+minimizar essa função em termos de $\beta_0$ e $\beta_1$, i.e., encontrar quais 
+são os valores de $\beta_0$ e $\beta_1$ que minimizam essa distância quadrática. Ao fazer
+isso, nós encontramos, na medida do possível, a melhor reta de regressão que se adequa
+aos dados. Esse parece ser um bom critério: em vez de tentarmos
+infinitas retas, escolhemos aquela que minimiza essa soma. A ideia é que se a diferença entre o 
+valor que você observa e o valor que você estima é bem pequena, então podemos dizer 
+que $y_i \approx \beta_0 + \beta_1x_i$. Vou ilustrar essa ideia a seguir:
+
+![As linhas pretas representam as diferenças entre o ponto e a reta de regressão. Ao minimizarmos essas diferenças obtemos os melhores valores para o intercepto e inclinação. Note
+que teremos a melhor reta de regressão que explica o preço de uma casa (em dólares) em função do seu tamanho (em metros quadrados).](08-verticalDistToMin-1.png){fig-align="center" width=60% fig-alt="Regressão"}
+
+### Encontrando os estimadores de $\beta_0$ e $\beta_1$
+
+Como mencionado, para encontrar os estimadores para estes parâmetros temos que derivar 
+parcialmente em relação aos parâmetros. Começando com $\beta_0$ fazemos 
+
+$$
+\frac{\partial S(\beta_0, \beta_1)}{\partial \beta_0} = \sum_{i=1}^{n}2(-1)(y_i - \beta_0 - \beta_1x_i)
+$$
+
+Igualando essa derivada a zero, obtemos
+
+$$
+\sum_{i=1}^{n}(y_i - \widehat{\beta}_0 - \widehat{\beta}_1 x_i) = 0 
+$$
+
+::: {.callout-important title="Importante" collapse="false"}
+Note que ao igualarmos a zero, estamos agora tratando dos valores de $\beta_0$ e $\beta_1$
+estimados. Nesse caso, colocamos a notação $\widehat{\beta}_0$ e $\widehat{\beta}_1$ para denotar
+que são os valores estimados.  
+:::
+
+Distribuindo o somatório no lado esquerdo da igualdade temos: 
+
+$$
+\sum_{i=1}^{n} y_i - \sum_{i=1}^{n} \beta_0 - \beta_1 \sum_{i=1}^{n} x_i = 0 
+$$
+
+Multiplicando e dividindo por $n$ no primeiro termo do lado esquerdo da igualdade, 
+obtemos $n \bar{y}$ pois $n \sum_{i=1}^{n} y_i / n = n \bar{y}$. O segundo termo é 
+a soma de $n$ vezes uma constante $\widehat{\beta}_0$, ou seja, $n \widehat{\beta}_0$. Assim
+como fizemos com o primeiro termo, temos $n \sum_{i=1}^{n} x_i / n = n \bar{x}$. Temos 
+
+\begin{align}
+n \bar{y} - n \widehat{\beta}_0 -  n \widehat{\beta}_1 \bar{x} = 0 \times (1/n) \\ 
+\bar{y} - \widehat{\beta}_0 - \widehat{\beta}_1 \bar{x} = 0 
+\end{align}
+
+Isolando $\widehat{\beta}_0$ obtemos 
+
+$$
+\widehat{\beta}_0 = \bar{y} - \widehat{\beta}_1 \bar{x}.
+$$
+
+Note que o estimador de $\beta_0$ é dado por $\widehat{\beta}_0$ que é expresso em termos
+das médias da variável resposta e explicativa. Além disso, só é obtida quando conhecemos 
+$\widehat{\beta}_1$ que iremos obter a seguir seguindo o mesmo raciocínio.
+
+
+$$
+\frac{\partial S(\beta_0, \beta_1)}{\partial \beta_1} = \sum_{i=1}^{n}2(-x_i)(y_i - \beta_0 - \beta_1x_i)
+$$
+
+Igualando a zero temos
+
+\begin{align}
+\sum_{i=1}^{n}x_i(y_i - \widehat{\beta}_0 - \widehat{\beta}_1 x_i) &= 0 \\ 
+\sum_{i=1}^{n}x_i y_i - \sum_{i=1}^{n}x_i(\bar{y} - \widehat{\beta}_1 \bar{x}) - \widehat{\beta}_1 \sum_{i=1}^{n} x_i^2 &= 0 \\ 
+\sum_{i=1}^{n}x_i y_i - \bar{y} \sum_{i=1}^{n}x_i + \widehat{\beta}_1 \bar{x} \sum_{i=1}^{n} x_i - \widehat{\beta}_1 \sum_{i=1}^{n} x_i^2 &= 0 \\
+\end{align}
+
+Transformamos cada $\sum_{i=1}^{n} x_i$ em $n \bar{x}$ multiplicando e dividindo por $n$ obtendo:
+
+$$
+\sum_{i=1}^{n}x_i y_i - n \bar{x}\bar{y} + \widehat{\beta}_1 n \bar{x}^2 - \widehat{\beta}_1 \sum_{i=1}^{n} x_i^2 = 0 
+$$
+
+Juntamos os termos que envolvem $\widehat{\beta}_1$: 
+
+\begin{align}
+\sum_{i=1}^{n}x_i y_i - n \bar{x}\bar{y} + \widehat{\beta}_1 n \bar{x}^2 - \widehat{\beta}_1 \sum_{i=1}^{n} x_i^2 &= 0 \\ 
+\sum_{i=1}^{n}x_i y_i - n \bar{x}\bar{y} - \widehat{\beta}_1 (\sum_{i=1}^n x_i^2 - n\bar{x}^2) &= 0 
+\end{align}
+
+Note que coloquei $-\widehat{\beta}_1$ em evidência trocando o sinal mas mantendo os sinais originais da diferença. 
+Temos então: 
+
+\begin{align}
+\widehat{\beta}_1 = \frac{\sum_{i=1}^{n}x_i y_i - n \bar{x}\bar{y}}{\sum_{i=1}^n x_i^2 - n\bar{x}^2} &= \\ 
+\frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} &= \\ 
+\frac{\sum_{i=1}^{n}(x_i - \bar{x})y_i}{S_{xx}} &= \\ 
+\frac{\sum_{i=1}^{n}(y_i - \bar{y})x_i}{S_{xx}} = \frac{S_{xy}}{S_{xx}}. 
+
+\end{align}
+
+Aqui, $S_{xx} = \sum_{i=1}^{n}(x_i - \bar{x})^2$ e $S_{xy} = \sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})$. Todas essas formas são equivalentes! A primeira é bastante útil se você precisa calcular 
+rapidamente pois o valor de $n$, $\bar{x}$ e $\bar{y}$ são fáceis de obter com qualquer 
+calculadora científica em mãos. Os produtos $x_i y_i$ também são fáceis de obter através
+de uma função na calculadora. Essa forma é bastante útil em provas escritas em que você
+precisa poupar tempo. Fica a dica. No entanto, para o nosso objetivo, a terceira forma nos
+será especialmente útil para provar o Teorema de Gauss-Markov, pois podemos reescrever 
+os estimadores $\widehat{\beta}_0$ e $\widehat{\beta}_1$ como combinações lineares dos 
+$y_i$'s. Isso também facilita algumas propriedades desses estimadores. 
+
+Assim temos a reta de regressão estimada 
+
+$$
+\widehat{y}_i = \widehat{\beta}_0 + \widehat{\beta}_1 x_i. 
+$$
+
+A partir daqui você já consegue prever o valor de $y$ para uma nova observação $x$ e avaliar
+a qualidade do ajuste. Pra avaliar a qualidade do ajuste em regressão, utilizamos o coeficiente
+de determinação $R^2$ que é dado através de uma decomposição de somas. Essas somas são 
+a decomposição da soma dos quadrados totais (SQT) em duas outras somas:  
+a soma dos quadrados de regressão (SQReg) e soma dos quadrados dos resíduos (SQRes), válidas
+se o modelo em questão possui intercepto. Esse assunto não será foco desse post, mas abordaremos
+em outras ocasiões falando um pouco mais sobre essas decomposições, métodos de avaliar 
+a qualidade dos modelos ajustados e análise de variância (ANOVA).
+
+No [próximo post](../2026-12-05-regressao-linear-forma-matricial/index.qmd), vamos incluir mais de uma variável explicativa e escrever o modelo na forma matricial.

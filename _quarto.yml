@@ -3,12 +3,12 @@ project:
   output-dir: docs
 
 website:
-  title: "L-Stats Blog"
+  title: "Ideias Estocásticas"
   description: "O que vou descobrindo em estatística, ciência de dados e matemática"
   navbar:
     background: "#4a3b32"
     foreground: "#ffffff"
-    title: "L-Stats Blog"
+    title: "Ideias Estocásticas"
     left:
       - href: index.qmd
         text: Home
@@ -18,7 +18,7 @@ website:
       - icon: github
         href: https://github.com/lasilva0
   page-footer:
-    center: "© 2025 L-Stats Blog — Feito com [Quarto](https://quarto.org)"
+    center: "© 2025 Ideias Estocásticas — Feito com [Quarto](https://quarto.org)"
     background: "#4a3b32"
     foreground: "#ffffff"
 

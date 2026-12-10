@@ -1,0 +1,536 @@
+---
+title: "Regressão linear múltipla e a forma matricial"
+description: "Do caminho algébrico com vários parâmetros à solução em uma linha usando matrizes"
+date: 2026-12-05
+categories: [estatística]
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+
+{{< include /_macros.qmd >}}
+
+No [primeiro post](../2026-12-04-regressao-linear-simples/index.qmd) da série, obtivemos os estimadores de mínimos quadrados da regressão linear simples. Neste post, vamos incluir mais de uma variável explicativa e escrever o modelo na forma matricial.
+
+### Mais de uma variável explicativa: o caminho algébrico 
+
+Como você já pode ter percebido, ao derivarmos a função $S(\beta_0, \beta_1)$ em relação a 
+cada um separadamente, resolvemos um sistema de equações conhecido como **equações normais**.
+Para dois parâmetros, tivemos que fazer alguma álgebra para obtermos as expressões fechadas
+dos estimadores. Agora tente imaginar um modelo com a inclusão de mais um parâmetro:
+
+$$
+y_i = \beta_0 + \beta_1x_{i1} + \beta_2x_{i2} + e_i. 
+$$
+
+::: {.callout-important title = "Notação das variáveis explicativas" collapse = "false"}
+
+A notação $x_{i1}, x_{i2}$ significa que temos a $i$-ésima observação para a primeira e segunda 
+variável. O primeiro índice $i$ varia de 1 a $n$ e o segundo índice $j$ indica qual das $p$ variáveis
+explicativas estamos considerando. Com o intercepto, o modelo tem $p+1$ parâmetros: $\beta_0$ e os
+$p$ coeficientes das variáveis explicativas. 
+:::
+
+Veja que a nova função custo dependerá de três parâmetros, i.e., $S(\beta_0, \beta_1, \beta_2)$. 
+Precisaríamos derivar um a um separadamente e até conseguimos expressar os estimadores de 
+forma algébrica. Pra facilitar, chamaremos a função custo de apenas $S$. Derivando em 
+relação a cada um dos parâmetros temos:  
+
+$$
+\frac{\partial S}{\partial \beta_0} = -2 \sum_{i=1}^{n} (y_i - \beta_0 - \beta_1 x_{i1} - \beta_2 x_{i2})
+$$
+
+$$
+\frac{\partial S}{\partial \beta_1} = -2 \sum_{i=1}^{n} x_{i1}(y_i - \beta_0 - \beta_1 x_{i1} - \beta_2 x_{i2})
+$$
+
+
+$$
+\frac{\partial S}{\partial \beta_2} = -2 \sum_{i=1}^{n} x_{i2}(y_i - \beta_0 - \beta_1 x_{i1} - \beta_2 x_{i2})
+$$
+
+Igualando as três derivadas a zero, obtemos o seguinte sistema de equações:
+
+\begin{cases}
+n \widehat{\beta}_0 + \widehat{\beta}_1 \sum_{i} x_{i1} + \widehat{\beta}_2 \sum_{i} x_{i2} = \sum_{i} y_i \\
+\widehat{\beta}_0 \sum_{i} x_{i1} + \widehat{\beta}_1 \sum_{i} x_{i1}^2 + \widehat{\beta}_2 \sum_{i} x_{i1} x_{i2} = \sum_{i} x_{i1} y_i \\ 
+\widehat{\beta}_0 \sum_{i} x_{i2} + \widehat{\beta}_1 \sum_{i} x_{i1} x_{i2} + \widehat{\beta}_2 \sum_{i} x_{i2}^2  = \sum_{i} x_{i2} y_i
+\end{cases}
+
+Perceba que temos três equações para determinar os três estimadores. Esse sistema de equações
+pode ser reescrito de forma mais resumida pra facilitar a escrita e as contas:
+
+\begin{cases}
+n \widehat{\beta}_0 + S_1 \widehat{\beta}_1  + S_2 \widehat{\beta}_2  = T_0 \\
+\widehat{\beta}_0 S_1 + S_{11} \widehat{\beta}_1  + S_{12} \widehat{\beta}_2  = T_1 \\ 
+\widehat{\beta}_0 S_2 + S_{12} \widehat{\beta}_1  + S_{22} \widehat{\beta}_2  = T_2
+\end{cases}
+
+com 
+
+\begin{align}
+    S_1 &= \sum_{i} x_{i1} \\ 
+    S_2 &= \sum_{i} x_{i2} \\ 
+    S_{11} &= \sum_{i} x_{i1}^2 \\ 
+    S_{22} &= \sum_{i} x_{i2}^2 \\ 
+    S_{12} &= \sum_{i} x_{i1} x_{i2} \\ 
+    T_0 &= \sum_{i} y_i  \\ 
+    T_1 &= \sum_{i} x_{i1} y_i \\ 
+    T_2 &= \sum_{i} x_{i2} y_i
+\end{align}
+
+Isolando o intercepto na primeira equação temos 
+
+$$
+\widehat{\beta}_0 = \frac{T_0 - S_1 \widehat{\beta}_1 - S_2 \widehat{\beta}_2}{n}. 
+$$
+
+Substituímos essa expressão nas outras duas equações. Depois de organizar, obtemos  
+
+\begin{cases}
+    A \widehat{\beta}_1 + B \widehat{\beta}_2 = C \\ 
+    B \widehat{\beta}_1 + D \widehat{\beta}_2 = E
+\end{cases}
+
+em que 
+
+\begin{align}
+A &= S_{11} - \frac{S_1^2}{n} \\
+B &= S_{12} - \frac{S_{1} S_{2}}{n} \\ 
+C &= T_1 - \frac{S_{1} T_0}{n} \\ 
+D &= S_{22} - \frac{S_{2}^2}{n} \\ 
+E &= T_2 - \frac{S_{2} T_0}{n}
+\end{align}
+
+Temos um sistema de 2 equações e 2 incógnitas. Podemos multiplicar a primeira linha por $B$
+e a segunda por $A$. Fazendo a diferença da primeira linha pela segunda, obtemos 
+
+$$
+\widehat{\beta}_2 = \frac{AE - BC}{AD - B^2}. 
+$$
+
+Para obter $\widehat{\beta}_1$ multiplicamos a primeira linha por $D$ e a segunda por $B$. 
+Quando eliminamos e isolamos, encontramos 
+
+$$
+\widehat{\beta}_1 = \frac{CD - BE}{AD - B^2}. 
+$$
+
+Finalmente, recuperamos o intercepto:
+
+$$
+\widehat{\beta}_0 = \frac{T_0 - S_1 \widehat{\beta}_1 - S_2 \widehat{\beta}_2}{n}.
+$$
+
+Perceba que a condição necessária nessas expressões é que $AD - B^2 \neq 0$. Isso está 
+relacionado à independência linear das colunas da matriz de especificação $\mathbf{X}$
+que ainda mostraremos na forma matricial mais adiante. 
+
+Note que o procedimento foi custoso (e olha que omiti vários passos pra resumir a ideia) e isso 
+foi apenas com a inclusão de 1 parâmetro! Agora imagine quando se tem 10, 100, 1000 parâmetros? Loucura
+fazer isso tudo de forma algébrica. As contas seriam assustadoramente monstruosas e obscuras. Felizmente, 
+temos uma ferramenta poderosíssima do nosso lado: a álgebra linear e matricial. Agradeça 
+todos os dias por isso. 
+
+Uma outra observação bastante relevante se dá em como obtemos o estimador de mínimos quadrados 
+do parâmetro $\beta_0$. Note que ele sempre é expresso como a diferença entre a média da 
+variável resposta e os demais termos multiplicativos da média das variáveis explicativas e 
+os estimadores dos $p$ parâmetros restantes. Perceba que em um modelo de regressão linear 
+simples com dois parâmetros o estimador para o intercepto foi
+
+$$
+\widehat{\beta}_0 = \bar{y} - \widehat{\beta}_1 \bar{x}. 
+$$
+
+Com três parâmetros, ou seja, com o modelo $y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + e_i$ nós 
+obtemos 
+
+\begin{align}
+\widehat{\beta}_0 &= \frac{T_0 - S_1 \widehat{\beta}_1 - S_2 \widehat{\beta}_2}{n} \\ 
+&= \sum_{i=1}^{n} \frac{y_i}{n} - \widehat{\beta}_1 \frac{\sum_{i=1}^{n} x_{i1}}{n} - \widehat{\beta}_2 \frac{\sum_{i=1}^{n} x_{i2}}{n} \\ 
+&= \bar{y} - \widehat{\beta}_1 \bar{x}_1 - \widehat{\beta}_2 \bar{x}_2. 
+\end{align}
+
+Vê o padrão? De forma geral nós temos para o intercepto: 
+
+$$
+\widehat{\beta}_0 = \bar{y} - \widehat{\beta}_1 \bar{x}_1 - \ldots - \widehat{\beta}_p \bar{x}_p, 
+$$
+
+que de maneira compacta fica 
+
+$$
+\widehat{\beta}_0 = \bar{y} - \sum_{j=1}^{p} \widehat{\beta}_j \bar{x}_j.
+$$
+
+Isso nos fornece uma interpretação geométrica interessante: o modelo de regressão linear, 
+nesse caso, a reta de regressão estimada sempre passa pelo centroide dos dados. Num modelo 
+de regressão linear simples nós temos 
+
+$$
+\widehat{y} = \widehat{\beta}_0 + \widehat{\beta }_1 x
+$$
+
+Nós provamos no primeiro post que $\widehat{\beta}_0 = \bar{y} - \widehat{\beta}_1 \bar{x}$.
+Fazendo $x = \bar{x}$ e substituindo $\widehat{\beta}_0$ na expressão acima, obtemos 
+
+$$
+\widehat{y} = \bar{y} - \widehat{\beta}_1 \bar{x} + \widehat{\beta }_1 \bar{x} = \bar{y}. 
+$$
+
+Ou seja, podemos ver a função de regressão como uma função $g(x) = \widehat{\beta}_0 + \widehat{\beta}_1x$ que 
+quando aplicada em $x = \bar{x}$ nos retorna exatamente $\bar{y}$. Nesse caso, a reta 
+passa obrigatoriamente pelo centroide $(\bar{x}, \bar{y})$. No caso em que temos a inclusão de 
+mais um parâmetro nós temos o mesmo resultado. Veja: 
+
+$$
+\widehat{y} = \widehat{\beta}_0 + \widehat{\beta}_1 x_{1} + \widehat{\beta}_2 x_{2}.
+$$
+
+Aqui omitimos os índices $i$ das variáveis. Fazendo $x_1 = \bar{x}_1$ e $x_2 = \bar{x}_2$ temos
+
+$$
+\widehat{y} = \widehat{\beta}_0 + \widehat{\beta}_1 \bar{x}_1 + \widehat{\beta}_2 \bar{x}_2. 
+$$
+
+Porém, acabamos de mostrar que $\widehat{\beta}_0 + \widehat{\beta}_1 \bar{x}_1 + \widehat{\beta}_2 \bar{x}_2 = \bar{y}$. 
+Assim temos que 
+
+$$
+\widehat{y} = y(\bar{x}_1, \bar{x}_2) = \bar{y}. 
+$$
+
+Note que agora temos um hiperplano que passa pelo centroide e não apenas uma reta passando por um único ponto. 
+
+::: {.callout-important title = "O modelo centralizado como consequência" collapse = "false"}
+
+Podemos reescrever o modelo em termos das variáveis centralizadas: 
+
+$$
+\widehat{y} - \bar{y} = \widehat{\beta}_1 (x_1 - \bar{x}_1) + \ldots + \widehat{\beta}_p (x_p - \bar{x}_p). 
+$$
+
+Isso nos mostra algo muito evidente: os coeficientes angulares descrevem a relação entre os
+desvios em relação às médias, enquanto o intercepto ajusta o modelo para que ele passe pelo ponto
+médio dos dados. Outra vantagem da centralização é que sempre torna o parâmetro $\beta_0$ e sua 
+estimativa interpretáveis. Por exemplo, se estamos modelando $y$: pressão sistólica (mmHg) *versus* $x$: idade do paciente (em anos), 
+o parâmetro $\beta_0$ seria o valor esperado da pressão sistólica para um paciente com $0$ anos de idade. Isso 
+faz sentido prático? Não! Ao centralizar o modelo, temos agora que $\beta_0$ é o valor esperado 
+da pressão sistólica para um paciente que possui uma determinada média de idade dentre os pacientes. 
+:::
+
+
+### A forma matricial do modelo de regressão linear 
+
+Para entender como as coisas facilitam pra gente ao tratar o modelo na forma matricial, vamos
+obter os mesmos estimadores passo a passo utilizando apenas operações matriciais. Aqui nós 
+devemos saber como calcular uma inversa de matriz utilizando a matriz adjunta e de cofatores, 
+a noção de derivadas matriciais e de formas quadráticas e determinantes. Vamos começar com o modelo de regressão linear simples denotando
+cada observação do conjunto de dados com $n$ observações: 
+
+\begin{align}
+y_1 &= \beta_0 + \beta_1 x_1 + e_1\\
+y_2 &= \beta_0 + \beta_1 x_2 + e_2\\ 
+&\vdots \\ 
+y_n &= \beta_0 + \beta_1 x_n + e_n  
+\end{align}
+
+Podemos reescrever da seguinte maneira 
+
+\begin{aligned}
+\begin{pmatrix}
+  y_1 \\ 
+  y_2 \\ 
+  \vdots \\ 
+  y_n
+\end{pmatrix} = \begin{pmatrix} 
+  1 & x_1 \\ 
+  1 & x_2 \\
+  &\vdots \\
+  1 & x_n  
+\end{pmatrix} \begin{pmatrix} 
+  \beta_0 \\ 
+  \beta_1
+\end{pmatrix} + \begin{pmatrix}
+  e_1 \\ 
+  e_2 \\ 
+  \vdots \\ 
+  e_n
+\end{pmatrix}
+\end{aligned}
+
+De forma compacta: 
+
+$$
+\mathbf{y} = \mathbf{X}\Bold{\beta} + \mathbf{e}
+$$
+
+em que: 
+
+- $\mathbf{y}$: é o vetor representando os valores da variável resposta com dimensão $n \times 1$;  
+- $\mathbf{X}$ é a **matriz de especificação** do modelo com dimensão $n \times 2$; 
+- $\boldsymbol{\beta}$: é o vetor de parâmetros do modelo, que nesse caso específico, tem dimensão $2 \times 1$ e 
+- $\mathbf{e}$: é o vetor de "erros" do modelo com dimensão $n \times 1$. 
+
+Da forma compacta acima temos que 
+
+- $\E(\mathbf{e}) = \mathbf{0}$ 
+- $\Var(\mathbf{e}) = \sigma^2 \mathbf{I}_n$, com $\mathbf{I}_n$ representando a matriz identidade de ordem $n$. 
+- Se assumirmos também normalidade, $\mathbf{e} \sim \Normal_n(\mathbf{0}, \sigma^2 \mathbf{I}_n)$, i.e., o vetor $\mathbf{e}$ tem distribuição normal $n$-variada com média 
+$\mathbf{0}$ (vetor nulo) e matriz de covariâncias $\sigma^2 \mathbf{I}_n$. 
+
+Vamos definir, nesse caso, a mesma função custo $S(\beta_0, \beta_1)$ na forma matricial.
+A partir de agora denotaremos essa função por $S(\Bold{\beta})$. 
+
+Partindo de 
+
+$$
+S(\Bold{\beta}) = (\mathbf{y} - \mathbf{X}\Bold{\beta})^\top (\mathbf{y} - \mathbf{X}\Bold{\beta}), 
+$$
+
+e aplicando a distributividade da transposta $(\mathbf{A} - \mathbf{B})^\top = \mathbf{A}^\top - \mathbf{B}^\top$ temos
+
+$$
+S(\Bold{\beta}) = (\mathbf{y}^\top - (\mathbf{X}\Bold{\beta})^\top) (\mathbf{y} - \mathbf{X}\Bold{\beta}) = \mathbf{y}^\top\mathbf{y} - \mathbf{y}^\top \mathbf{X}\Bold{\beta} - (\mathbf{X}\Bold{\beta})^\top \mathbf{y} + (\mathbf{X}\Bold{\beta})^\top (\mathbf{X}\Bold{\beta})
+$$
+
+Utilizando o fato de que $(\mathbf{AB})^\top = \mathbf{B}^\top \mathbf{A}^\top$, podemos notar que  
+$\mathbf{y}^\top \mathbf{X}\Bold{\beta}$ é um escalar $1 \times 1$, portanto ele é igual à sua transposta
+$(\mathbf{y}^\top \mathbf{X}\Bold{\beta})^\top = \Bold{\beta}^\top \mathbf{X}^\top \mathbf{y}$. O último termo pode ser 
+reescrito como $\Bold{\beta}^\top \mathbf{X}^\top \mathbf{X} \Bold{\beta}$. Reescrevemos tudo como 
+
+$$
+S(\Bold{\beta}) = \mathbf{y}^\top \mathbf{y} - 2 \Bold{\beta}^\top \mathbf{X}^\top \mathbf{y} + \Bold{\beta}^\top \mathbf{X}^\top \mathbf{X} \Bold{\beta}. 
+$$
+
+::: {.callout-tip title = "Derivada de formas quadráticas e combinações lineares"}
+
+Seja $\mathbf{A}$ uma matriz de constantes com dimensão $n \times n$, $\mathbf{x}$ um vetor de dimensão $n \times 1$, e $\mathbf{a}$ de dimensão
+$n \times 1$ um vetor de constantes, valem as seguintes propriedades:
+
+1. $\partial \mathbf{Ax} / \partial \mathbf{x} = \mathbf{A}$.  
+2. Seja $u = \mathbf{a}^\top \mathbf{x} = \mathbf{x}^\top \mathbf{a}$ então 
+   
+   $$
+      \frac{\partial (\mathbf{a}^\top \mathbf{x})}{\partial \mathbf{x}} = \mathbf{a}. 
+   $$
+
+3. $\partial (\mathbf{x}^\top \mathbf{Ax}) / \partial \mathbf{x} = (\mathbf{A} + \mathbf{A}^\top) \mathbf{x}$ e $2\mathbf{Ax}$ se $\mathbf{A}$ 
+for simétrica.  
+:::
+
+Perceba que podemos fazer $\mathbf{a} = \mathbf{X}^\top \mathbf{y}$ (vetor de constantes $(p+1) \times 1$) no segundo termo $(-2\Bold{\beta}^\top \mathbf{X}^\top \mathbf{y})$ e aplicar 
+a propriedade 2 aplicando a regra $\displaystyle\frac{\partial \Bold{\beta}^\top \mathbf{a}}{\partial \Bold{\beta}} = \mathbf{a}$: 
+
+$$
+\frac{\partial (-2\Bold{\beta}^\top \mathbf{X}^\top \mathbf{y})}{\partial \Bold{\beta}} = -2\mathbf{X}^\top\mathbf{y}.
+$$
+
+O terceiro termo $\Bold{\beta}^\top \mathbf{X}^\top \mathbf{X} \Bold{\beta}$ é uma forma quadrática do tipo $\mathbf{x}^\top \mathbf{Ax}$. Aqui
+$\mathbf{x}^\top = \Bold{\beta}^\top$, $\mathbf{A} = \mathbf{X}^\top \mathbf{X}$ e $\mathbf{x} = \Bold{\beta}$. A matriz $\mathbf{X}^\top \mathbf{X}$ 
+é simétrica e dessa maneira usamos a propriedade 3: 
+
+$$
+\frac{\partial \Bold{\beta}^\top (\mathbf{X}^\top \mathbf{X}) \Bold{\beta}}{\partial \Bold{\beta}} = 2 \mathbf{X}^\top\mathbf{X} \Bold{\beta}.  
+$$
+
+Isso resulta em 
+
+$$
+\frac{\partial S(\Bold{\beta})}{\partial \Bold{\beta}} = -2\mathbf{X}^\top \mathbf{y} + 2 \mathbf{X}^\top\mathbf{X} \Bold{\beta}.
+$$
+
+Igualando essa derivada ao vetor nulo temos 
+
+$$
+\mathbf{X}^\top\mathbf{X} \widehat{\Bold{\beta}} = \mathbf{X}^\top \mathbf{y}
+$$
+
+Multiplicando ambos os lados por $(\mathbf{X}^\top \mathbf{X})^{-1}$ obtemos 
+
+$$
+\widehat{\Bold{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}
+$$
+
+que é o estimador de mínimos quadrados para o vetor de parâmetros $\Bold{\beta}$. Observe que independente do número de parâmetros 
+do modelo, o estimador de mínimos quadrados é obtido de forma analítica e possui expressão fechada. Vamos demonstrar que ela funciona utilizando o 
+modelo de regressão linear simples (2 parâmetros). 
+
+#### O MRLS na forma matricial
+
+Aqui temos $\Bold{\beta} = (\beta_0, \beta_1)^\top$ de dimensão $2 \times 1$ (vetor, na estatística, sempre é vetor coluna), a matriz de 
+especificação $\mathbf{X}$ de dimensão $n \times 2$ (já definida anteriormente), e o vetor resposta $\mathbf{y}$ de dimensão $n \times 1$. 
+Precisamos obter primeiro $\mathbf{X}^\top\mathbf{X}$ e ver quais são os seus elementos, calcular a sua inversa (a parte mais chatinha) e depois 
+multiplicar por $\mathbf{X}^\top \mathbf{y}$. Vamos começar obtendo $\mathbf{X}^\top \mathbf{y}$ por ser mais fácil: 
+
+$$
+\mathbf{X}^\top \mathbf{y} = \begin{pmatrix}  
+  1 & 1 & \ldots & 1 \\
+  x_1 & x_2 & \ldots & x_n 
+\end{pmatrix}_{2 \times n} \begin{pmatrix} 
+  y_1 \\ 
+  y_2 \\ 
+  \vdots \\
+  y_n 
+\end{pmatrix}_{n \times 1} = \begin{pmatrix}
+  \displaystyle\sum_{i=1}^{n} y_i \\ 
+  \displaystyle\sum_{i=1}^n x_i y_i
+\end{pmatrix}_{2\times 1}
+$$
+
+Agora vamos obter $\mathbf{X}^\top \mathbf{X}$: 
+
+$$
+\mathbf{X}^\top \mathbf{X} = \begin{pmatrix}  
+  1 & 1 & \ldots & 1 \\
+  x_1 & x_2 & \ldots & x_n 
+\end{pmatrix}_{2 \times n} \begin{pmatrix}
+1 & x_1 \\
+1 & x_2 \\
+\vdots & \vdots\\ 
+1 & x_n 
+\end{pmatrix}_{n \times 2} = \begin{pmatrix}
+  n & n\bar{x} \\
+  n\bar{x} & \displaystyle\sum_{i=1}^n x_i^2 
+\end{pmatrix}_{2 \times 2}
+$$
+
+Precisamos obter a inversa dessa matriz. Para matrizes $2 \times 2$ é simples e existe uma regrinha que diz que basta trocar os elementos da diagonal 
+principal da matriz de lugar e os sinais dos elementos fora da diagonal. Depois dividir essa matriz pelo seu determinante. 
+
+::: {.callout-tip title = "A inversa de uma matriz (Laplace)" collapse = "false"}
+
+A inversa de uma matriz quadrada $\mathbf{A}$ de ordem $n \times n$ existe, se e somente se, $\text{Det}(\mathbf{A}) \neq 0$, e é dada pela 
+expressão 
+
+$$
+\mathbf{A}^{-1} = \frac{1}{\text{Det}(\mathbf{A})} \text{adj}(\mathbf{A})
+$$
+
+onde $\text{adj}(\mathbf{A})$ é a **matriz adjunta** clássica de $\mathbf{A}$, definida como a transposta da matriz dos cofatores 
+
+$$
+\text{adj}(\mathbf{A}) = \mathbf{C}^\top.   
+$$
+
+Passo a passo: 
+
+1. **Verifique a invertibilidade**: Calcule o determinante da matriz $\mathbf{A}$. Se ele for nulo, a matriz é singular e não possui inversa. 
+2. **Monte a matriz de cofatores**: Para cada entrada $a_{ij}$ de $\mathbf{A}$, calcule seu cofator $c_{ij}$:
+
+   $$
+   c_{ij} = (-1)^{i+j} \text{Det}(\mathbf{M}_{ij}), 
+   $$
+
+   em que $\mathbf{M}_{ij}$ é a submatriz obtida ao remover a $i$-ésima linha e $j$-ésima coluna de $\mathbf{A}$ 
+   (o determinante $\text{Det}(\mathbf{M}_{ij})$ é chamado *menor complementar*).
+
+3. **Obtenha a matriz adjunta**: Transponha a matriz de cofatores, trocando as linhas por colunas: 
+
+   $$
+   \text{adj}(\mathbf{A}) = \mathbf{C}^\top = [\text{adj}(\mathbf{A})]_{ij} = c_{ij}. 
+   $$
+
+4. **Divida pelo determinante**: Multiplique cada entrada da matriz adjunta por $1 / \text{Det}(\mathbf{A})$. 
+:::
+
+Agora precisamos obter a inversa. Note que, como $\sum_{i=1}^n x_i = n\bar{x}$, os elementos fora da diagonal 
+de $\mathbf{X}^\top \mathbf{X}$ valem $n\bar{x}$. Vamos obter o determinante (bem simples, pois a matriz é $2 \times 2$). 
+Basta multiplicar os elementos da diagonal principal e subtrair pelo produto dos elementos fora da diagonal: 
+
+$$
+\begin{aligned}
+\text{Det}(\mathbf{X}^\top \mathbf{X}) &= n \sum_{i=1}^{n} x_i^2 - (n\bar{x})^2 \\ 
+&= n \sum_{i=1}^{n} x_i^2 - n^2 \bar{x}^2 \\ 
+&= n \Bigg(\sum_{i=1}^{n} x_i^2 - n \bar{x}^2 \Bigg) \\ 
+&= n S_{xx}, 
+\end{aligned}
+$$
+
+em que $S_{xx} = \sum_{i=1}^{n} x_i^2 - n\bar{x}^2 = \sum_{i=1}^{n} (x_i - \bar{x})^2$ é a soma dos quadrados dos desvios de $x$ em relação à sua média. 
+
+Agora podemos obter a inversa facilmente apenas trocando os elementos da diagonal principal, trocando os 
+sinais dos elementos fora dela e dividindo pelo determinante: 
+
+$$
+(\mathbf{X}^\top \mathbf{X})^{-1} = \frac{1}{n S_{xx}} \begin{pmatrix}
+  \displaystyle\sum_{i=1}^n x_i^2  & -n\bar{x} \\
+  -n\bar{x} &  n
+\end{pmatrix}.
+$$
+
+Multiplicando agora por $\mathbf{X}^\top \mathbf{y}$ obtemos: 
+
+$$
+\widehat{\Bold{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y} = \displaystyle\frac{1}{n S_{xx}} \begin{pmatrix}
+  \displaystyle\sum_{i=1}^n x_i^2  & -n\bar{x} \\
+  -n\bar{x} &  n
+\end{pmatrix} \begin{pmatrix}
+  \displaystyle\sum_{i=1}^{n} y_i \\ 
+  \displaystyle\sum_{i=1}^n x_i y_i
+\end{pmatrix}.
+$$
+
+Efetuando o produto da matriz pelo vetor, obtemos
+
+$$
+\widehat{\Bold{\beta}} = \displaystyle\frac{1}{n S_{xx}} \begin{pmatrix}
+  \displaystyle\sum_{i=1}^n x_i^2 \sum_{i=1}^n y_i - n\bar{x} \sum_{i=1}^n x_i y_i \\ 
+  n \displaystyle\sum_{i=1}^n x_i y_i - n\bar{x} \sum_{i=1}^n y_i
+\end{pmatrix}.
+$$
+
+Cada linha dessa matriz é uma estimativa. A segunda linha corresponde a $\widehat{\beta}_1$ e a primeira
+a $\widehat{\beta}_0$. Vamos simplificar uma de cada vez.
+
+#### Estimador de $\beta_1$
+
+Usando $\sum_{i=1}^n y_i = n\bar{y}$ na segunda linha, temos
+
+\begin{align}
+\widehat{\beta}_1 &= \frac{n \displaystyle\sum_{i=1}^n x_i y_i - n\bar{x} \, n\bar{y}}{n S_{xx}} \\ 
+&= \frac{n \Bigg(\displaystyle\sum_{i=1}^n x_i y_i - n\bar{x}\bar{y}\Bigg)}{n S_{xx}} \\ 
+&= \frac{S_{xy}}{S_{xx}}, 
+\end{align}
+
+em que $S_{xy} = \sum_{i=1}^n x_i y_i - n\bar{x}\bar{y} = \sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})$. 
+Esse é exatamente o resultado que havíamos obtido de forma algébrica.
+
+#### Estimador de $\beta_0$
+
+Na primeira linha, substituímos $\sum_{i=1}^n y_i$ por $n\bar{y}$:
+
+\begin{align}
+\widehat{\beta}_0 &= \frac{n\bar{y} \displaystyle\sum_{i=1}^n x_i^2 - n\bar{x} \displaystyle\sum_{i=1}^n x_i y_i}{n S_{xx}} \\ 
+&= \frac{\bar{y} \displaystyle\sum_{i=1}^n x_i^2 - \bar{x} \displaystyle\sum_{i=1}^n x_i y_i}{S_{xx}}. 
+\end{align}
+
+Agora usamos um truque: somamos e subtraímos $n\bar{x}^2\bar{y}$ no numerador, para fazer aparecer
+$S_{xx}$ e $S_{xy}$:
+
+\begin{align}
+\widehat{\beta}_0 &= \frac{\bar{y} \Bigg(\displaystyle\sum_{i=1}^n x_i^2 - n\bar{x}^2\Bigg) + n\bar{x}^2\bar{y} - \bar{x} \displaystyle\sum_{i=1}^n x_i y_i}{S_{xx}} \\ 
+&= \frac{\bar{y} S_{xx} - \bar{x} \Bigg(\displaystyle\sum_{i=1}^n x_i y_i - n\bar{x}\bar{y}\Bigg)}{S_{xx}} \\ 
+&= \frac{\bar{y} S_{xx} - \bar{x} S_{xy}}{S_{xx}} \\ 
+&= \bar{y} - \bar{x} \frac{S_{xy}}{S_{xx}} \\ 
+&= \bar{y} - \widehat{\beta}_1 \bar{x}. 
+\end{align}
+
+Reunindo os dois resultados, o estimador de mínimos quadrados do modelo de regressão linear simples 
+na forma matricial é
+
+$$
+\widehat{\Bold{\beta}} = \begin{pmatrix} \widehat{\beta}_0 \\ \widehat{\beta}_1 \end{pmatrix} = 
+\begin{pmatrix} 
+  \bar{y} - \widehat{\beta}_1 \bar{x} \\ 
+  \displaystyle\frac{S_{xy}}{S_{xx}}
+\end{pmatrix}.
+$$
+
+Isso confirma que a fórmula $\widehat{\Bold{\beta}} = (\mathbf{X}^\top \mathbf{X})^{-1} \mathbf{X}^\top \mathbf{y}$ reproduz
+as expressões que obtivemos com muito mais trabalho pelo caminho algébrico. A diferença é que, na forma matricial,
+a mesma expressão vale para qualquer número de parâmetros, e o único passo que cresce em dificuldade 
+é a inversão de $\mathbf{X}^\top\mathbf{X}$.
+
+No [próximo post](../2026-12-06-propriedades-estimadores-minimos-quadrados/index.qmd), vamos estudar as propriedades desses estimadores: esperança, variância e covariância.

@@ -1,0 +1,128 @@
+---
+title: "A função custo de mínimos quadrados e sua convexidade"
+description: "Por que a soma dos quadrados dos resíduos tem sempre um único ponto de mínimo"
+date: 2026-12-07
+categories: [estatística]
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+
+{{< include /_macros.qmd >}}
+
+Nos posts anteriores, obtivemos os estimadores de mínimos quadrados ([primeiro](../2026-12-04-regressao-linear-simples/index.qmd) e [segundo](../2026-12-05-regressao-linear-forma-matricial/index.qmd) posts) e estudamos as suas propriedades ([terceiro post](../2026-12-06-propriedades-estimadores-minimos-quadrados/index.qmd)). Neste post, vamos mostrar que a função custo que eles minimizam é convexa.
+
+### A função custo e sua convexidade
+
+O critério de mínimos quadrados escolhe os parâmetros que minimizam a soma dos quadrados dos resíduos:
+
+$$
+S(\beta_0, \beta_1) = \sum_{i=1}^{n}(y_i - \beta_0 - \beta_1 x_i)^2 = (\mathbf{y} - \mathbf{X}\Bold{\beta})^\top(\mathbf{y} - \mathbf{X}\Bold{\beta}) = S(\Bold{\beta}).
+$$
+
+Os dados $(x_i, y_i)$ estão fixos, então $S$ é uma função apenas de $(\beta_0, \beta_1)$. Se desenhássemos essa função
+em três dimensões, os eixos seriam $\beta_0$, $\beta_1$ e o valor da função custo $S$ (e não $y$). Cada ponto do plano
+$(\beta_0, \beta_1)$ corresponde a uma reta candidata, e $S$ mede o quão mal essa reta se ajusta aos dados. 
+O que vamos mostrar é que essa superfície tem sempre o formato de uma "tigela", com um único ponto mais baixo.
+
+::: {.callout-tip title="Convexidade e matriz Hessiana" collapse="false"}
+
+Uma função $f$ é **convexa** se, para quaisquer dois pontos $\mathbf{a}$ e $\mathbf{b}$ e $\lambda \in [0,1]$,
+
+$$
+f\big(\lambda\mathbf{a} + (1-\lambda)\mathbf{b}\big) \leq \lambda f(\mathbf{a}) + (1-\lambda)f(\mathbf{b}).
+$$
+
+Em palavras, o segmento que liga dois pontos do gráfico nunca fica abaixo do gráfico. Se a desigualdade for
+estrita para $\mathbf{a} \neq \mathbf{b}$, a função é **estritamente convexa**.
+
+Para funções duas vezes diferenciáveis, usamos a **matriz Hessiana** $\mathbf{H}$, que reúne as segundas derivadas parciais: 
+o elemento $(j,k)$ é $\partial^2 f/\partial\theta_j\partial\theta_k$. O critério é:
+
+- $f$ é convexa se $\mathbf{H}$ é **semidefinida positiva** em todo ponto, isto é, $\mathbf{v}^\top\mathbf{H}\mathbf{v} \geq 0$ para todo vetor $\mathbf{v}$;
+- $f$ é estritamente convexa se $\mathbf{H}$ é **definida positiva** em todo ponto, isto é, $\mathbf{v}^\top\mathbf{H}\mathbf{v} > 0$ para todo $\mathbf{v} \neq \mathbf{0}$.
+
+Para uma matriz simétrica $2 \times 2$, ser definida positiva equivale a $h_{11} > 0$ e $\det\mathbf{H} > 0$. 
+Uma função estritamente convexa tem no máximo um ponto crítico, e se ele existe, é o mínimo global.
+:::
+
+#### A Hessiana no modelo simples
+
+As primeiras derivadas parciais de $S$ são
+
+$$
+\frac{\partial S}{\partial\beta_0} = -2\sum_{i=1}^{n}(y_i - \beta_0 - \beta_1 x_i), 
+\qquad 
+\frac{\partial S}{\partial\beta_1} = -2\sum_{i=1}^{n}x_i(y_i - \beta_0 - \beta_1 x_i).
+$$
+
+Derivando mais uma vez,
+
+$$
+\frac{\partial^2 S}{\partial\beta_0^2} = 2n, 
+\qquad 
+\frac{\partial^2 S}{\partial\beta_0\,\partial\beta_1} = 2\sum_{i=1}^{n}x_i, 
+\qquad 
+\frac{\partial^2 S}{\partial\beta_1^2} = 2\sum_{i=1}^{n}x_i^2.
+$$
+
+Logo
+
+$$
+\mathbf{H} = 2\begin{pmatrix} n & \displaystyle\sum_{i=1}^{n}x_i \\ \displaystyle\sum_{i=1}^{n}x_i & \displaystyle\sum_{i=1}^{n}x_i^2 \end{pmatrix} = 2\,\mathbf{X}^\top\mathbf{X}.
+$$
+
+Como $S$ é um polinômio de grau 2 nos parâmetros, a Hessiana não depende de $\Bold{\beta}$ nem de $\mathbf{y}$: é a mesma em todos os pontos. 
+Aplicamos o critério para matrizes $2 \times 2$:
+
+$$
+h_{11} = 2n > 0, 
+\qquad 
+\det\mathbf{H} = 4\Bigg[n\sum_{i=1}^{n}x_i^2 - \Bigg(\sum_{i=1}^{n}x_i\Bigg)^2\Bigg] = 4\,n\,S_{xx}.
+$$
+
+O determinante é positivo sempre que $S_{xx} > 0$, isto é, sempre que os $x_i$ não forem todos iguais. Nesse caso 
+$\mathbf{H}$ é definida positiva e $S$ é estritamente convexa. (Se todos os $x_i$ fossem iguais, não 
+haveria como estimar uma inclinação, e a superfície teria um "vale" reto, não um único ponto mais baixo.)
+
+#### A mesma conclusão na forma matricial
+
+Para qualquer vetor $\mathbf{v}$, 
+
+$$
+\mathbf{v}^\top\mathbf{H}\mathbf{v} = 2\,\mathbf{v}^\top\mathbf{X}^\top\mathbf{X}\mathbf{v} = 2\,(\mathbf{X}\mathbf{v})^\top(\mathbf{X}\mathbf{v}) = 2\,\|\mathbf{X}\mathbf{v}\|^2 \geq 0.
+$$
+
+Portanto $S$ é sempre convexa, para qualquer matriz $\mathbf{X}$. Além disso, $\|\mathbf{X}\mathbf{v}\|^2 = 0$ só 
+ocorre quando $\mathbf{X}\mathbf{v} = \mathbf{0}$. No modelo simples isso significa $v_0 + v_1 x_i = 0$ para todo $i$, 
+o que implica $\mathbf{v} = \mathbf{0}$ se existirem pelo menos dois valores distintos de $x_i$. 
+Quando $\mathbf{X}$ tem colunas linearmente independentes (posto completo), a Hessiana é definida positiva e 
+$S$ é estritamente convexa. Essa é a mesma condição que garante que $\mathbf{X}^\top\mathbf{X}$ é invertível.
+
+#### O ponto de mínimo
+
+Como $S$ é estritamente convexa, o ponto onde o gradiente se anula, que obtivemos no segundo post nas equações normais 
+$\mathbf{X}^\top\mathbf{X}\widehat{\Bold{\beta}} = \mathbf{X}^\top\mathbf{y}$, é o **único mínimo global**. Podemos ver isso diretamente, sem
+depender do critério da Hessiana. Usando $\mathbf{X}^\top\mathbf{y} = \mathbf{X}^\top\mathbf{X}\widehat{\Bold{\beta}}$ em 
+$S(\Bold{\beta}) = \mathbf{y}^\top\mathbf{y} - 2\Bold{\beta}^\top\mathbf{X}^\top\mathbf{y} + \Bold{\beta}^\top\mathbf{X}^\top\mathbf{X}\Bold{\beta}$,
+e completando o quadrado, obtemos
+
+$$
+S(\Bold{\beta}) = S(\widehat{\Bold{\beta}}) + (\Bold{\beta} - \widehat{\Bold{\beta}})^\top\mathbf{X}^\top\mathbf{X}(\Bold{\beta} - \widehat{\Bold{\beta}}).
+$$
+
+O último termo é uma forma quadrática com matriz definida positiva, então é estritamente positivo para $\Bold{\beta} \neq \widehat{\Bold{\beta}}$ 
+e zero em $\Bold{\beta} = \widehat{\Bold{\beta}}$. Logo $S(\Bold{\beta}) > S(\widehat{\Bold{\beta}})$ para qualquer outro $\Bold{\beta}$.
+No modelo simples, com $\delta_0 = \beta_0 - \widehat{\beta}_0$ e $\delta_1 = \beta_1 - \widehat{\beta}_1$, isso fica
+
+$$
+S(\beta_0, \beta_1) = S(\widehat{\beta}_0, \widehat{\beta}_1) + n\,\delta_0^2 + 2n\bar{x}\,\delta_0\delta_1 + \Bigg(\sum_{i=1}^{n}x_i^2\Bigg)\delta_1^2.
+$$
+
+É a equação de um paraboloide elíptico cujo vértice está em $(\widehat{\beta}_0, \widehat{\beta}_1)$, e as curvas de 
+nível são elipses centradas nesse ponto. Em resumo: o estimador de mínimos quadrados existe, é único e é linear em $\mathbf{y}$,
+não viesado e com $\Var(\widehat{\Bold{\beta}}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}$. 
+
+Com isso, temos tudo o que precisamos para o **teorema de Gauss-Markov**. Ele afirma que, entre todos os estimadores
+que são lineares em $\mathbf{y}$ e não viesados, o de mínimos quadrados é o que tem a menor variância.

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-04">
+<meta name="description" content="O modelo, seus pressupostos e a dedução dos estimadores de mínimos quadrados">
+
+<title>Regressão linear simples: o modelo e os estimadores de mínimos quadrados – Ideias Estocásticas</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2e18a8c41325edfa3a5c3b48c7de22be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-2e546b2fea30064d03b08e142d98e94b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-2e18a8c41325edfa3a5c3b48c7de22be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../styles-dark-override.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Ideias Estocásticas</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/lasilva0"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Regressão linear simples: o modelo e os estimadores de mínimos quadrados</h1>
+                  <div>
+        <div class="description">
+          O modelo, seus pressupostos e a dedução dos estimadores de mínimos quadrados
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">estatística</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 4, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#o-modelo-de-regressão-linear-simples" id="toc-o-modelo-de-regressão-linear-simples" class="nav-link active" data-scroll-target="#o-modelo-de-regressão-linear-simples">O modelo de regressão linear simples</a></li>
+  <li><a href="#estimando-os-parâmetros-beta_0-e-beta_1" id="toc-estimando-os-parâmetros-beta_0-e-beta_1" class="nav-link" data-scroll-target="#estimando-os-parâmetros-beta_0-e-beta_1">Estimando os parâmetros <span class="math inline">\(\beta_0\)</span> e <span class="math inline">\(\beta_1\)</span></a></li>
+  <li><a href="#encontrando-os-estimadores-de-beta_0-e-beta_1" id="toc-encontrando-os-estimadores-de-beta_0-e-beta_1" class="nav-link" data-scroll-target="#encontrando-os-estimadores-de-beta_0-e-beta_1">Encontrando os estimadores de <span class="math inline">\(\beta_0\)</span> e <span class="math inline">\(\beta_1\)</span></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+
+<p><span class="math display">\[
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Normal}{\mathcal{N}}
+\newcommand{\Bold}{\boldsymbol}
+\]</span></p>
+<section id="o-modelo-de-regressão-linear-simples" class="level3">
+<h3 class="anchored" data-anchor-id="o-modelo-de-regressão-linear-simples">O modelo de regressão linear simples</h3>
+<p>O modelo de regressão linear simples é dado por</p>
+<p><span class="math display">\[
+y_i = \beta_0 + \beta_1x_i + e_i, \,\, i = 1,2,\ldots,n.
+\]</span></p>
+<p>Note que é a equação de uma reta em que <span class="math inline">\(\beta_0\)</span> representa o <strong>coeficiente linear</strong> da reta, que de forma bem simplificada, é o que define a posição da reta no plano cartesiano (mais pra cima, mais pra baixo). Também é conhecido como <em>intercepto</em> por ser o valor que intercepta o eixo <span class="math inline">\(y\)</span> quando <span class="math inline">\(x = 0\)</span>. Temos também o <span class="math inline">\(\beta_1\)</span> que representa o <strong>coeficiente angular</strong> da reta, que é a inclinação dessa reta. A variável <span class="math inline">\(x\)</span> é conhecida como variável explicativa, ou <em>preditora</em> (porque explica o que acontece com <span class="math inline">\(y\)</span>) e a variável <span class="math inline">\(y\)</span> é conhecida como <em>variável resposta</em>, ou simplesmente <em>dependente</em>. Também temos <span class="math inline">\(e_i\)</span> representando uma <strong>fonte de variação</strong> natural do modelo, especificamente,</p>
+<p><span class="math display">\[
+e_i \sim (0, \sigma^2), \,\, i = 1,2,\ldots,n.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Nota: Um outro nome para <span class="math inline">\(e_i\)</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Em outras áreas, como as engenharias, o processamento de sinais e a análise de séries temporais, uma sequência <span class="math inline">\(e_i \sim (0,\sigma^2)\)</span> de variáveis não correlacionadas é chamada de ruído branco, com a notação</p>
+<p><span class="math display">\[
+e_i \sim RB(0, \sigma^2).
+\]</span></p>
+<p>O nome vem da luz branca, que mistura todas as frequências, e o ruído branco tem o mesmo comportamento: todas as frequências contribuem com a mesma potência. Um exemplo é o chuvisco das TVs analógicas quando o sinal se perde, que é uma boa aproximação de ruído branco. Sons desse tipo também são usados para mascarar ruídos externos e ajudar no sono, mas a evidência de que funcionam é fraca (eu duvido muito rsrs).</p>
+</div>
+</div>
+</div>
+<p>Essa notação diz que <span class="math inline">\(e_i\)</span> segue uma sequência de variáveis aleatórias com média zero e variância constante <span class="math inline">\(\sigma^2\)</span>. É comum assumir que essa sequência de v.a’s segue uma distribuição normal de mesma média e variância, i.e., <span class="math inline">\(e_i \sim N(0, \sigma^2)\)</span>. Sobre este modelo, precisamos assumir alguns pressupostos:</p>
+<ul>
+<li><p><strong>(i) A função é linear nos parâmetros</strong>: não podemos ter <span class="math inline">\(\sqrt{\beta_0}\)</span>, <span class="math inline">\(\log(\beta_1)\)</span> e outras funções que não sejam lineares.</p></li>
+<li><p><strong>(ii) Os valores de <span class="math inline">\(x\)</span> são fixos e conhecidos</strong>: é um pressuposto para a utilização desses modelos, mas existem modelos em que <span class="math inline">\(x\)</span> pode ser aleatório. A teoria muda um pouco ao considerar essa abordagem, mas é totalmente possível. Nesse texto consideramos que <span class="math inline">\(x\)</span> é fixo e conhecido, isto é, que conhecemos antecipadamente os valores de <span class="math inline">\(x_i\)</span>.</p></li>
+<li><p><strong>(iii) Esperança, variância e covariância da fonte de variação</strong>: são dados respectivamente por</p>
+<p><span class="math display">\[
+\E(e_i) = 0, \,\,\, \Var(e_i) = \sigma^2, \,\,\, \forall i, i = 1,2,\ldots,n.
+\]</span></p>
+<p>Vale também que a covariância para <span class="math inline">\(i \neq j\)</span> entre <span class="math inline">\(e_i\)</span> e <span class="math inline">\(e_j\)</span> é</p>
+<p><span class="math display">\[
+\Cov(e_i, e_j) = 0, \,\, i \neq j.
+\]</span></p>
+<p>Essa pressuposição nos diz que a fonte de variação quando selecionamos dois componentes dela são não-correlacionados.</p></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Nota: Um pouco de contexto histórico sobre regressão
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>As origens da regressão linear estão na astronomia, e a palavra “regressão” só apareceu bem depois. No século XVIII, astrônomos e geodesistas tinham um problema recorrente. Faziam mais medições do que parâmetros a estimar, e as medições, por serem imperfeitas, nunca concordavam entre si. Tobias Mayer, ao estudar o movimento da Lua, Roger Boscovich, ao investigar a forma da Terra, e depois Laplace propuseram maneiras de combinar essas observações. Todas buscavam um valor único que representasse bem os dados, mas nenhuma chegava ao critério que hoje chamamos de mínimos quadrados.</p>
+<p>O episódio mais conhecido dessa história aconteceu em 1801. Em 1º de janeiro, Giuseppe Piazzi descobriu Ceres, hoje classificado como planeta-anão, e o acompanhou por cerca de quarenta dias, até o objeto desaparecer atrás do brilho do Sol. Com tão poucas observações, todas com algum erro, ninguém sabia onde procurá-lo de novo. Carl Friedrich Gauss, então com 24 anos, calculou a órbita a partir desses dados e previu a posição em que Ceres reapareceria. Ele foi reencontrado perto do ponto indicado, ainda no fim daquele ano. Gauss afirmou mais tarde que já usava mínimos quadrados desde 1795, mas só publicou o método em 1809, na <em>Theoria Motus Corporum Coelestium</em>. Nessa obra, ele mostrou que, se os erros de medição seguem a distribuição normal, a estimativa mais verossímil é justamente a que minimiza a soma dos quadrados dos desvios.</p>
+<p>A autoria do método rendeu uma disputa. Adrien-Marie Legendre o havia publicado em 1805, num apêndice sobre órbitas de cometas, e foi ele quem lhe deu o nome de <em>méthode des moindres carrés</em>. Legendre se ofendeu com a reivindicação de Gauss, e o debate de prioridade ficou famoso. Robert Adrain, nos Estados Unidos, também chegou ao método de forma independente, em 1808. O crédito costuma ser dividido: Legendre pela primeira publicação, e Gauss pelo uso anterior e pela justificativa probabilística. Em 1821 e 1823, na <em>Theoria Combinationis Observationum</em>, Gauss deu uma segunda justificativa, que não depende da normalidade dos erros. Entre todos os estimadores lineares não viesados, o de mínimos quadrados é o de menor variância. Esse é o núcleo do que hoje se conhece como teorema de Gauss-Markov. Markov retomou o resultado em seu livro de probabilidade de 1900, e Aitken o generalizou em 1935 para erros correlacionados.</p>
+<p>Já o nome “regressão” vem da biologia, não da astronomia. Na década de 1880, Francis Galton estudou a altura de pais e filhos e notou que filhos de pais muito altos tendiam a ser mais baixos que os pais, enquanto filhos de pais muito baixos tendiam a ser mais altos. Chamou esse fenômeno de “regressão à mediocridade”, o que hoje chamamos de regressão à média. Karl Pearson e George Udny Yule, entre 1896 e 1897, ligaram a ideia de Galton aos mínimos quadrados de Gauss e Legendre. Nasceu assim a regressão tal como a usamos, com a técnica vinda da astronomia e o nome vindo da genética. Na década de 1920, Ronald Fisher consolidou a inferência estatística sobre esses modelos.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="estimando-os-parâmetros-beta_0-e-beta_1" class="level3">
+<h3 class="anchored" data-anchor-id="estimando-os-parâmetros-beta_0-e-beta_1">Estimando os parâmetros <span class="math inline">\(\beta_0\)</span> e <span class="math inline">\(\beta_1\)</span></h3>
+<p>Dado um conjunto de <span class="math inline">\(n\)</span> pontos, nosso interesse consiste em traçar a reta de regressão linear que melhor se ajuste a esses pontos. Essa reta pode passar de infinitas maneiras entre esse conjunto de pontos, então qual seria a melhor reta de regressão possível? Precisamos pensar em algum critério que seja satisfatório e para isso criamos a função custo que é a diferença entre o valor observado da variável resposta <span class="math inline">\(y_i\)</span> e o valor esperado <span class="math inline">\(\beta_0 + \beta_1 x_i\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="A reta de regressão como um valor esperado">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>A reta de regressão como um valor esperado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Podemos visualizar a reta de regressão como o valor esperado</p>
+<p><span class="math display">\[
+\E(Y | X = x_i) = \beta_0 + \beta_1 x_i.
+\]</span></p>
+<p>Aqui lê-se: o valor esperado de <span class="math inline">\(Y\)</span> dado um valor <span class="math inline">\(X = x_i\)</span> conhecido.</p>
+</div>
+</div>
+</div>
+<p>No entanto, essa diferença entre o valor <span class="math inline">\(y_i\)</span> observado e o valor esperado dado algum <span class="math inline">\(x_i\)</span> pode ter sinais negativos e positivos. Convém tornar essa diferença ao quadrado, ou seja, <span class="math inline">\((y_i - (\beta_0 + \beta_1x_i))^2\)</span>. Ao somarmos todas as diferenças temos uma função que denotaremos por</p>
+<p><span class="math display">\[
+S(\beta_0, \beta_1) = \sum_{i=1}^{n} (y_i - \beta_0 - \beta_1x_i)^2.
+\]</span></p>
+<p>Essa função soma cada uma dessas diferenças ao quadrado. O objetivo aqui é minimizar essa função em termos de <span class="math inline">\(\beta_0\)</span> e <span class="math inline">\(\beta_1\)</span>, i.e., encontrar quais são os valores de <span class="math inline">\(\beta_0\)</span> e <span class="math inline">\(\beta_1\)</span> que minimizam essa distância quadrática. Ao fazer isso, nós encontramos, na medida do possível, a melhor reta de regressão que se adequa aos dados. Esse parece ser um bom critério: em vez de tentarmos infinitas retas, escolhemos aquela que minimiza essa soma. A ideia é que se a diferença entre o valor que você observa e o valor que você estima é bem pequena, então podemos dizer que <span class="math inline">\(y_i \approx \beta_0 + \beta_1x_i\)</span>. Vou ilustrar essa ideia a seguir:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="08-verticalDistToMin-1.png" class="img-fluid figure-img" style="width:60.0%" alt="Regressão"></p>
+<figcaption>As linhas pretas representam as diferenças entre o ponto e a reta de regressão. Ao minimizarmos essas diferenças obtemos os melhores valores para o intercepto e inclinação. Note que teremos a melhor reta de regressão que explica o preço de uma casa (em dólares) em função do seu tamanho (em metros quadrados).</figcaption>
+</figure>
+</div>
+</section>
+<section id="encontrando-os-estimadores-de-beta_0-e-beta_1" class="level3">
+<h3 class="anchored" data-anchor-id="encontrando-os-estimadores-de-beta_0-e-beta_1">Encontrando os estimadores de <span class="math inline">\(\beta_0\)</span> e <span class="math inline">\(\beta_1\)</span></h3>
+<p>Como mencionado, para encontrar os estimadores para estes parâmetros temos que derivar parcialmente em relação aos parâmetros. Começando com <span class="math inline">\(\beta_0\)</span> fazemos</p>
+<p><span class="math display">\[
+\frac{\partial S(\beta_0, \beta_1)}{\partial \beta_0} = \sum_{i=1}^{n}2(-1)(y_i - \beta_0 - \beta_1x_i)
+\]</span></p>
+<p>Igualando essa derivada a zero, obtemos</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}(y_i - \widehat{\beta}_0 - \widehat{\beta}_1 x_i) = 0
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="Importante">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Importante
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Note que ao igualarmos a zero, estamos agora tratando dos valores de <span class="math inline">\(\beta_0\)</span> e <span class="math inline">\(\beta_1\)</span> estimados. Nesse caso, colocamos a notação <span class="math inline">\(\widehat{\beta}_0\)</span> e <span class="math inline">\(\widehat{\beta}_1\)</span> para denotar que são os valores estimados.</p>
+</div>
+</div>
+</div>
+<p>Distribuindo o somatório no lado esquerdo da igualdade temos:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n} y_i - \sum_{i=1}^{n} \beta_0 - \beta_1 \sum_{i=1}^{n} x_i = 0
+\]</span></p>
+<p>Multiplicando e dividindo por <span class="math inline">\(n\)</span> no primeiro termo do lado esquerdo da igualdade, obtemos <span class="math inline">\(n \bar{y}\)</span> pois <span class="math inline">\(n \sum_{i=1}^{n} y_i / n = n \bar{y}\)</span>. O segundo termo é a soma de <span class="math inline">\(n\)</span> vezes uma constante <span class="math inline">\(\widehat{\beta}_0\)</span>, ou seja, <span class="math inline">\(n \widehat{\beta}_0\)</span>. Assim como fizemos com o primeiro termo, temos <span class="math inline">\(n \sum_{i=1}^{n} x_i / n = n \bar{x}\)</span>. Temos</p>
+<p><span class="math display">\[\begin{align}
+n \bar{y} - n \widehat{\beta}_0 -  n \widehat{\beta}_1 \bar{x} = 0 \times (1/n) \\
+\bar{y} - \widehat{\beta}_0 - \widehat{\beta}_1 \bar{x} = 0
+\end{align}\]</span></p>
+<p>Isolando <span class="math inline">\(\widehat{\beta}_0\)</span> obtemos</p>
+<p><span class="math display">\[
+\widehat{\beta}_0 = \bar{y} - \widehat{\beta}_1 \bar{x}.
+\]</span></p>
+<p>Note que o estimador de <span class="math inline">\(\beta_0\)</span> é dado por <span class="math inline">\(\widehat{\beta}_0\)</span> que é expresso em termos das médias da variável resposta e explicativa. Além disso, só é obtida quando conhecemos <span class="math inline">\(\widehat{\beta}_1\)</span> que iremos obter a seguir seguindo o mesmo raciocínio.</p>
+<p><span class="math display">\[
+\frac{\partial S(\beta_0, \beta_1)}{\partial \beta_1} = \sum_{i=1}^{n}2(-x_i)(y_i - \beta_0 - \beta_1x_i)
+\]</span></p>
+<p>Igualando a zero temos</p>
+<p><span class="math display">\[\begin{align}
+\sum_{i=1}^{n}x_i(y_i - \widehat{\beta}_0 - \widehat{\beta}_1 x_i) &amp;= 0 \\
+\sum_{i=1}^{n}x_i y_i - \sum_{i=1}^{n}x_i(\bar{y} - \widehat{\beta}_1 \bar{x}) - \widehat{\beta}_1 \sum_{i=1}^{n} x_i^2 &amp;= 0 \\
+\sum_{i=1}^{n}x_i y_i - \bar{y} \sum_{i=1}^{n}x_i + \widehat{\beta}_1 \bar{x} \sum_{i=1}^{n} x_i - \widehat{\beta}_1 \sum_{i=1}^{n} x_i^2 &amp;= 0 \\
+\end{align}\]</span></p>
+<p>Transformamos cada <span class="math inline">\(\sum_{i=1}^{n} x_i\)</span> em <span class="math inline">\(n \bar{x}\)</span> multiplicando e dividindo por <span class="math inline">\(n\)</span> obtendo:</p>
+<p><span class="math display">\[
+\sum_{i=1}^{n}x_i y_i - n \bar{x}\bar{y} + \widehat{\beta}_1 n \bar{x}^2 - \widehat{\beta}_1 \sum_{i=1}^{n} x_i^2 = 0
+\]</span></p>
+<p>Juntamos os termos que envolvem <span class="math inline">\(\widehat{\beta}_1\)</span>:</p>
+<p><span class="math display">\[\begin{align}
+\sum_{i=1}^{n}x_i y_i - n \bar{x}\bar{y} + \widehat{\beta}_1 n \bar{x}^2 - \widehat{\beta}_1 \sum_{i=1}^{n} x_i^2 &amp;= 0 \\
+\sum_{i=1}^{n}x_i y_i - n \bar{x}\bar{y} - \widehat{\beta}_1 (\sum_{i=1}^n x_i^2 - n\bar{x}^2) &amp;= 0
+\end{align}\]</span></p>
+<p>Note que coloquei <span class="math inline">\(-\widehat{\beta}_1\)</span> em evidência trocando o sinal mas mantendo os sinais originais da diferença. Temos então:</p>
+<p><span class="math display">\[\begin{align}
+\widehat{\beta}_1 = \frac{\sum_{i=1}^{n}x_i y_i - n \bar{x}\bar{y}}{\sum_{i=1}^n x_i^2 - n\bar{x}^2} &amp;= \\
+\frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} &amp;= \\
+\frac{\sum_{i=1}^{n}(x_i - \bar{x})y_i}{S_{xx}} &amp;= \\
+\frac{\sum_{i=1}^{n}(y_i - \bar{y})x_i}{S_{xx}} = \frac{S_{xy}}{S_{xx}}.
+
+\end{align}\]</span></p>
+<p>Aqui, <span class="math inline">\(S_{xx} = \sum_{i=1}^{n}(x_i - \bar{x})^2\)</span> e <span class="math inline">\(S_{xy} = \sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})\)</span>. Todas essas formas são equivalentes! A primeira é bastante útil se você precisa calcular rapidamente pois o valor de <span class="math inline">\(n\)</span>, <span class="math inline">\(\bar{x}\)</span> e <span class="math inline">\(\bar{y}\)</span> são fáceis de obter com qualquer calculadora científica em mãos. Os produtos <span class="math inline">\(x_i y_i\)</span> também são fáceis de obter através de uma função na calculadora. Essa forma é bastante útil em provas escritas em que você precisa poupar tempo. Fica a dica. No entanto, para o nosso objetivo, a terceira forma nos será especialmente útil para provar o Teorema de Gauss-Markov, pois podemos reescrever os estimadores <span class="math inline">\(\widehat{\beta}_0\)</span> e <span class="math inline">\(\widehat{\beta}_1\)</span> como combinações lineares dos <span class="math inline">\(y_i\)</span>’s. Isso também facilita algumas propriedades desses estimadores.</p>
+<p>Assim temos a reta de regressão estimada</p>
+<p><span class="math display">\[
+\widehat{y}_i = \widehat{\beta}_0 + \widehat{\beta}_1 x_i.
+\]</span></p>
+<p>A partir daqui você já consegue prever o valor de <span class="math inline">\(y\)</span> para uma nova observação <span class="math inline">\(x\)</span> e avaliar a qualidade do ajuste. Pra avaliar a qualidade do ajuste em regressão, utilizamos o coeficiente de determinação <span class="math inline">\(R^2\)</span> que é dado através de uma decomposição de somas. Essas somas são a decomposição da soma dos quadrados totais (SQT) em duas outras somas:<br>
+a soma dos quadrados de regressão (SQReg) e soma dos quadrados dos resíduos (SQRes), válidas se o modelo em questão possui intercepto. Esse assunto não será foco desse post, mas abordaremos em outras ocasiões falando um pouco mais sobre essas decomposições, métodos de avaliar a qualidade dos modelos ajustados e análise de variância (ANOVA).</p>
+<p>No <a href="../../posts/2026-12-05-regressao-linear-forma-matricial/index.html">próximo post</a>, vamos incluir mais de uma variável explicativa e escrever o modelo na forma matricial.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+
+
+  // ===== DARK MODE TOGGLE NA NAVBAR =====
+
+  var navbar = document.querySelector('.navbar-nav.ms-auto, .navbar-nav.navbar-right, .navbar .navbar-nav:last-child');
+
+  if (!navbar) navbar = document.querySelector('.navbar-collapse .navbar-nav');
+
+
+
+  if (navbar) {
+
+    var li = document.createElement('li');
+
+    li.className = 'nav-item d-flex align-items-center';
+
+    li.style.cssText = 'padding: 0 0.4rem;';
+
+
+
+    li.innerHTML = `
+
+      <label id="theme-switch-label" title="Alternar modo escuro" style="
+
+        display:flex;align-items:center;gap:6px;cursor:pointer;margin:0;
+
+        font-size:0.75rem;color:rgba(255,255,255,0.85);user-select:none;
+
+      ">
+
+        <span id="theme-icon" style="font-size:0.9rem;line-height:1;">&#9790;</span>
+
+        <span style="position:relative;display:inline-block;width:34px;height:18px;">
+
+          <input type="checkbox" id="theme-checkbox" style="opacity:0;width:0;height:0;position:absolute;">
+
+          <span id="theme-slider" style="
+
+            position:absolute;inset:0;border-radius:18px;
+
+            background:#ffffff33;border:1px solid rgba(255,255,255,0.4);
+
+            transition:background 0.3s;cursor:pointer;
+
+          ">
+
+            <span id="theme-knob" style="
+
+              position:absolute;top:2px;left:2px;
+
+              width:12px;height:12px;border-radius:50%;
+
+              background:#ffffff;transition:transform 0.3s;
+
+            "></span>
+
+          </span>
+
+        </span>
+
+      </label>
+
+    `;
+
+
+
+    navbar.appendChild(li);
+
+
+
+    var checkbox = document.getElementById('theme-checkbox');
+
+    var slider   = document.getElementById('theme-slider');
+
+    var knob     = document.getElementById('theme-knob');
+
+    var icon     = document.getElementById('theme-icon');
+
+
+
+    function applyTheme(dark) {
+
+      document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+
+      checkbox.checked = dark;
+
+      knob.style.transform = dark ? 'translateX(16px)' : 'translateX(0)';
+
+      slider.style.background = dark ? '#d2a67999' : '#ffffff33';
+
+      icon.innerHTML = dark ? '&#9728;' : '&#9790;';
+
+      try { localStorage.setItem('quarto-color-scheme', dark ? 'dark' : 'light'); } catch(e) {}
+
+    }
+
+
+
+    var saved = null;
+
+    try { saved = localStorage.getItem('quarto-color-scheme'); } catch(e) {}
+
+    // Tema claro é o padrão; o escuro só é usado se o leitor o escolheu
+
+    applyTheme(saved === 'dark');
+
+
+
+    document.getElementById('theme-switch-label').addEventListener('click', function(e) {
+
+      e.preventDefault();
+
+      applyTheme(!checkbox.checked);
+
+    });
+
+  }
+
+
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2025 Ideias Estocásticas — Feito com <a href="https://quarto.org">Quarto</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

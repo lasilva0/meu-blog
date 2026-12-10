@@ -1,5 +1,5 @@
 ---
-title: "L-Stats Blog"
+title: "Ideias Estocásticas"
 subtitle: "O que vou descobrindo em estatística, ciência de dados e matemática"
 listing:
   contents: posts

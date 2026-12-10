@@ -1,0 +1,260 @@
+---
+title: "Propriedades dos estimadores de mínimos quadrados"
+description: "Esperança, variância e covariância dos estimadores, nas formas algébrica e matricial"
+date: 2026-12-06
+categories: [estatística]
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+
+{{< include /_macros.qmd >}}
+
+Nos posts anteriores, obtivemos os estimadores de mínimos quadrados da regressão linear simples ([primeiro post](../2026-12-04-regressao-linear-simples/index.qmd)) e a sua forma matricial ([segundo post](../2026-12-05-regressao-linear-forma-matricial/index.qmd)). Aqui vamos estudar as propriedades desses estimadores: esperança, variância e covariância.
+
+### Os estimadores como combinações lineares dos $y_i$
+
+No primeiro post, quando apresentamos os estimadores, vimos que a terceira forma de escrever $\widehat{\beta}_1$ seria a mais útil para o 
+nosso objetivo. É ela que torna os estimadores **combinações lineares** das observações $y_1, \ldots, y_n$, isto é, 
+somas do tipo $\sum_{i=1}^n a_i y_i$ em que os $a_i$ são constantes. Aqui as constantes dependem apenas dos $x_i$, 
+que são fixos e conhecidos. Vamos ver isso em cada estimador.
+
+#### O estimador de $\beta_1$
+
+Partimos da forma que já obtivemos:
+
+$$
+\widehat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})y_i}{S_{xx}}.
+$$
+
+Como $S_{xx}$ não depende dos $y_i$, ele pode entrar na soma, e então
+
+$$
+\widehat{\beta}_1 = \sum_{i=1}^{n} c_i y_i, \qquad c_i = \frac{x_i - \bar{x}}{S_{xx}},
+$$
+
+lembrando que $S_{xx} = \sum_{i=1}^{n}(x_i - \bar{x})^2 = \sum_{i=1}^{n}x_i^2 - n\bar{x}^2$.
+
+#### O estimador de $\beta_0$
+
+Partimos de $\widehat{\beta}_0 = \bar{y} - \widehat{\beta}_1\bar{x}$. Escrevendo $\bar{y} = \sum_{i=1}^n y_i / n$ e usando o resultado acima para $\widehat{\beta}_1$, temos
+
+$$
+\widehat{\beta}_0 = \sum_{i=1}^{n}\frac{1}{n}y_i - \bar{x}\sum_{i=1}^{n}c_i y_i = \sum_{i=1}^{n} d_i y_i, 
+\qquad d_i = \frac{1}{n} - \bar{x}\,c_i.
+$$
+
+#### Propriedades dos pesos
+
+Todas as propriedades dos estimadores vão sair de algumas somas envolvendo $c_i$ e $d_i$. Elas são
+curtas de provar, então vale a pena fazer com calma. Para os $c_i$:
+
+$$
+\begin{aligned}
+\sum_{i=1}^{n} c_i &= \frac{1}{S_{xx}}\sum_{i=1}^{n}(x_i - \bar{x}) = 0, \\ 
+\sum_{i=1}^{n} c_i x_i &= \frac{1}{S_{xx}}\sum_{i=1}^{n}(x_i - \bar{x})x_i = \frac{\sum_{i=1}^{n}x_i^2 - n\bar{x}^2}{S_{xx}} = 1, \\ 
+\sum_{i=1}^{n} c_i^2 &= \frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{S_{xx}^2} = \frac{1}{S_{xx}}.
+\end{aligned}
+$$
+
+Para os $d_i$, usamos as três relações acima:
+
+$$
+\begin{aligned}
+\sum_{i=1}^{n} d_i &= \sum_{i=1}^{n}\frac{1}{n} - \bar{x}\sum_{i=1}^{n}c_i = 1 - 0 = 1, \\ 
+\sum_{i=1}^{n} d_i x_i &= \frac{1}{n}\sum_{i=1}^{n}x_i - \bar{x}\sum_{i=1}^{n}c_i x_i = \bar{x} - \bar{x} = 0, \\ 
+\sum_{i=1}^{n} d_i^2 &= \sum_{i=1}^{n}\Bigg(\frac{1}{n^2} - \frac{2\bar{x}}{n}c_i + \bar{x}^2 c_i^2\Bigg) = \frac{1}{n} - 0 + \frac{\bar{x}^2}{S_{xx}}, \\ 
+\sum_{i=1}^{n} c_i d_i &= \frac{1}{n}\sum_{i=1}^{n}c_i - \bar{x}\sum_{i=1}^{n}c_i^2 = -\frac{\bar{x}}{S_{xx}}.
+\end{aligned}
+$$
+
+::: {.callout-tip title="Esperança, variância e covariância de combinações lineares" collapse="false"}
+
+Sejam $U$ e $V$ variáveis aleatórias. As definições que vamos usar são:
+
+- **Esperança**: $\E(U)$ é o valor médio de $U$. Ela é linear, isto é, 
+  $\E\big(\sum_{i} a_i U_i + b\big) = \sum_{i} a_i \E(U_i) + b$ para constantes $a_i$ e $b$.
+- **Variância**: $\Var(U) = \E\big[(U - \E U)^2\big]$ mede o quanto $U$ se espalha em torno da sua média.
+- **Covariância**: $\Cov(U, V) = \E\big[(U - \E U)(V - \E V)\big] = \E(UV) - \E(U)\E(V)$ mede
+  a associação *linear* entre $U$ e $V$. Se $\Cov(U,V) = 0$, dizemos que são **não-correlacionadas**. Note que 
+  $\Cov(U,U) = \Var(U)$ e que somar uma constante a $U$ não altera a covariância.
+
+A covariância é linear em cada argumento. Para constantes $a_i$ e $b_j$, 
+
+$$
+\Cov\Bigg(\sum_{i=1}^{n} a_i U_i, \sum_{j=1}^{n} b_j V_j\Bigg) = \sum_{i=1}^{n}\sum_{j=1}^{n} a_i b_j \Cov(U_i, V_j).
+$$
+
+Quando os $U_i$ são não-correlacionados entre si e todos têm variância $\sigma^2$, só sobrevivem os termos com $i = j$, e a conta fica
+
+$$
+\Cov\Bigg(\sum_{i=1}^{n} a_i U_i, \sum_{j=1}^{n} b_j U_j\Bigg) = \sigma^2 \sum_{i=1}^{n} a_i b_i, 
+\qquad 
+\Var\Bigg(\sum_{i=1}^{n} a_i U_i\Bigg) = \sigma^2 \sum_{i=1}^{n} a_i^2.
+$$
+:::
+
+Para aplicar isso, precisamos dos momentos de $y_i = \beta_0 + \beta_1 x_i + e_i$. Como $\beta_0$, $\beta_1$ e $x_i$ são 
+constantes, e como $e_i \sim (0, \sigma^2)$ com $\Cov(e_i, e_j) = 0$ para $i \neq j$, temos
+
+$$
+\E(y_i) = \beta_0 + \beta_1 x_i, \qquad \Var(y_i) = \sigma^2, \qquad \Cov(y_i, y_j) = 0 \,\, \text{para} \,\, i \neq j.
+$$
+
+#### Esperança
+
+Pela linearidade da esperança, 
+
+$$
+\begin{aligned}
+\E(\widehat{\beta}_1) &= \sum_{i=1}^{n} c_i \E(y_i) = \sum_{i=1}^{n} c_i(\beta_0 + \beta_1 x_i) 
+= \beta_0\underbrace{\sum_{i=1}^{n} c_i}_{0} + \beta_1\underbrace{\sum_{i=1}^{n} c_i x_i}_{1} = \beta_1, \\ 
+\E(\widehat{\beta}_0) &= \sum_{i=1}^{n} d_i \E(y_i) = \sum_{i=1}^{n} d_i(\beta_0 + \beta_1 x_i) 
+= \beta_0\underbrace{\sum_{i=1}^{n} d_i}_{1} + \beta_1\underbrace{\sum_{i=1}^{n} d_i x_i}_{0} = \beta_0.
+\end{aligned}
+$$
+
+Os dois estimadores são **não viesados**: em média, acertam o valor verdadeiro do parâmetro. Repare que isso vale
+por causa das relações $\sum c_i = 0$, $\sum c_i x_i = 1$, $\sum d_i = 1$ e $\sum d_i x_i = 0$.
+
+#### Variância
+
+Usando a variância de uma combinação linear de variáveis não-correlacionadas,
+
+$$
+\begin{aligned}
+\Var(\widehat{\beta}_1) &= \sigma^2\sum_{i=1}^{n} c_i^2 = \frac{\sigma^2}{S_{xx}}, \\ 
+\Var(\widehat{\beta}_0) &= \sigma^2\sum_{i=1}^{n} d_i^2 = \sigma^2\Bigg(\frac{1}{n} + \frac{\bar{x}^2}{S_{xx}}\Bigg).
+\end{aligned}
+$$
+
+A primeira expressão mostra que a inclinação é estimada com mais precisão quando os $x_i$ estão bem espalhados
+(um $S_{xx}$ grande) e quando há mais observações.
+
+#### Covariância entre os estimadores
+
+Pela fórmula da covariância de duas combinações lineares dos mesmos $y_i$,
+
+$$
+\Cov(\widehat{\beta}_0, \widehat{\beta}_1) = \sigma^2\sum_{i=1}^{n} d_i c_i = -\frac{\sigma^2\bar{x}}{S_{xx}}.
+$$
+
+Os estimadores *não* são independentes em geral. Se $\bar{x} > 0$, a covariância é negativa: uma reta que 
+sobe mais (um $\widehat{\beta}_1$ maior) compensa baixando o intercepto. Quando $\bar{x} = 0$, isto é, quando 
+os $x_i$ estão centralizados, a covariância é nula. Esse é mais um motivo para o modelo centralizado (visto no segundo post)
+ser conveniente.
+
+### As mesmas propriedades na forma matricial
+
+Na forma matricial, o estimador de mínimos quadrados, obtido no segundo post, é
+
+$$
+\widehat{\Bold{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y} = \mathbf{A}\mathbf{y}, 
+\qquad \mathbf{A} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top.
+$$
+
+Como $\mathbf{X}$ é fixa, $\mathbf{A}$ é uma matriz de constantes, de dimensão $2 \times n$ no modelo simples.
+Logo $\widehat{\Bold{\beta}}$ é uma combinação linear do vetor $\mathbf{y}$, e cada linha de $\mathbf{A}$ guarda os pesos 
+de um dos estimadores. Para ver isso no modelo simples, usamos a inversa que calculamos no segundo post. Da definição de $S_{xx}$, temos
+$\sum_{i=1}^n x_i^2 = S_{xx} + n\bar{x}^2$, e portanto
+
+$$
+\mathbf{A} = \frac{1}{n S_{xx}}\begin{pmatrix} S_{xx} + n\bar{x}^2 & -n\bar{x} \\ -n\bar{x} & n \end{pmatrix}
+\begin{pmatrix} 1 & 1 & \cdots & 1 \\ x_1 & x_2 & \cdots & x_n \end{pmatrix}.
+$$
+
+O elemento da segunda linha, coluna $i$, é 
+
+$$
+\frac{-n\bar{x} + n x_i}{n S_{xx}} = \frac{x_i - \bar{x}}{S_{xx}} = c_i.
+$$
+
+O da primeira linha, coluna $i$, é
+
+$$
+\frac{S_{xx} + n\bar{x}^2 - n\bar{x}x_i}{n S_{xx}} = \frac{1}{n} - \bar{x}\frac{x_i - \bar{x}}{S_{xx}} = d_i.
+$$
+
+Ou seja, os pesos que encontramos antes são exatamente as linhas de $\mathbf{A}$:
+
+$$
+\mathbf{A} = \begin{pmatrix} d_1 & d_2 & \cdots & d_n \\ c_1 & c_2 & \cdots & c_n \end{pmatrix}, 
+\qquad 
+\begin{pmatrix} \widehat{\beta}_0 \\ \widehat{\beta}_1 \end{pmatrix} = \begin{pmatrix} \sum_{i} d_i y_i \\ \sum_{i} c_i y_i \end{pmatrix}.
+$$
+
+::: {.callout-tip title="Esperança e matriz de covariância de um vetor aleatório" collapse="false"}
+
+Seja $\mathbf{z} = (z_1, \ldots, z_m)^\top$ um vetor aleatório.
+
+- A **esperança** é o vetor das esperanças: $\E(\mathbf{z}) = (\E z_1, \ldots, \E z_m)^\top$.
+- A **matriz de covariância** é 
+  $$
+  \Var(\mathbf{z}) = \E\big[(\mathbf{z} - \E\mathbf{z})(\mathbf{z} - \E\mathbf{z})^\top\big],
+  $$
+  uma matriz $m \times m$ simétrica cujo elemento $(j,k)$ é $\Cov(z_j, z_k)$. As variâncias
+  ficam na diagonal e as covariâncias fora dela.
+
+Se $\mathbf{M}$ é uma matriz de constantes e $\mathbf{b}$ um vetor de constantes, valem
+
+$$
+\E(\mathbf{M}\mathbf{z} + \mathbf{b}) = \mathbf{M}\,\E(\mathbf{z}) + \mathbf{b}, 
+\qquad 
+\Var(\mathbf{M}\mathbf{z} + \mathbf{b}) = \mathbf{M}\,\Var(\mathbf{z})\,\mathbf{M}^\top.
+$$
+
+A segunda fórmula sai da primeira: como $\mathbf{M}\mathbf{z} + \mathbf{b} - \E(\mathbf{M}\mathbf{z} + \mathbf{b}) = \mathbf{M}(\mathbf{z} - \E\mathbf{z})$,
+
+$$
+\Var(\mathbf{M}\mathbf{z} + \mathbf{b}) = \E\big[\mathbf{M}(\mathbf{z} - \E\mathbf{z})(\mathbf{z} - \E\mathbf{z})^\top\mathbf{M}^\top\big] 
+= \mathbf{M}\,\E\big[(\mathbf{z} - \E\mathbf{z})(\mathbf{z} - \E\mathbf{z})^\top\big]\mathbf{M}^\top.
+$$
+:::
+
+No nosso modelo, $\mathbf{y} = \mathbf{X}\Bold{\beta} + \mathbf{e}$, com $\mathbf{X}\Bold{\beta}$ constante, $\E(\mathbf{e}) = \mathbf{0}$ e $\Var(\mathbf{e}) = \sigma^2\mathbf{I}_n$. Portanto
+
+$$
+\E(\mathbf{y}) = \mathbf{X}\Bold{\beta}, \qquad \Var(\mathbf{y}) = \sigma^2\mathbf{I}_n.
+$$
+
+Precisamos de duas propriedades de $\mathbf{A}$. A primeira é
+
+$$
+\mathbf{A}\mathbf{X} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X} = \mathbf{I}.
+$$
+
+A segunda usa o fato de que $(\mathbf{X}^\top\mathbf{X})^{-1}$ é simétrica, logo $\mathbf{A}^\top = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}$:
+
+$$
+\mathbf{A}\mathbf{A}^\top = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1} = (\mathbf{X}^\top\mathbf{X})^{-1}.
+$$
+
+#### Esperança
+
+$$
+\E(\widehat{\Bold{\beta}}) = \mathbf{A}\,\E(\mathbf{y}) = \mathbf{A}\mathbf{X}\Bold{\beta} = \Bold{\beta}.
+$$
+
+O estimador é não viesado. A condição $\mathbf{A}\mathbf{X} = \mathbf{I}$ resume, em uma linha, as quatro relações 
+$\sum d_i = 1$, $\sum d_i x_i = 0$, $\sum c_i = 0$ e $\sum c_i x_i = 1$ que usamos antes.
+
+#### Variância e covariâncias
+
+$$
+\Var(\widehat{\Bold{\beta}}) = \mathbf{A}\,\Var(\mathbf{y})\,\mathbf{A}^\top = \sigma^2\mathbf{A}\mathbf{A}^\top = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}.
+$$
+
+Essa única expressão contém as variâncias e a covariância de todos os parâmetros, qualquer que seja o 
+número deles. No modelo simples, a inversa que obtivemos, com $\sum_{i=1}^n x_i^2 = S_{xx} + n\bar{x}^2$, dá
+
+$$
+\Var\begin{pmatrix}\widehat{\beta}_0 \\ \widehat{\beta}_1\end{pmatrix} = \frac{\sigma^2}{n S_{xx}}\begin{pmatrix} \displaystyle\sum_{i=1}^{n} x_i^2 & -n\bar{x} \\ -n\bar{x} & n \end{pmatrix}
+= \sigma^2\begin{pmatrix} \dfrac{1}{n} + \dfrac{\bar{x}^2}{S_{xx}} & -\dfrac{\bar{x}}{S_{xx}} \\[2ex] -\dfrac{\bar{x}}{S_{xx}} & \dfrac{1}{S_{xx}} \end{pmatrix}.
+$$
+
+Os elementos da diagonal são $\Var(\widehat{\beta}_0)$ e $\Var(\widehat{\beta}_1)$, e o elemento fora dela é 
+$\Cov(\widehat{\beta}_0, \widehat{\beta}_1)$. Eles coincidem com o que obtivemos somando termo a termo. A diferença é que
+agora a conta foi uma só, e vale para qualquer número de parâmetros.
+
+No [próximo post](../2026-12-07-funcao-custo-convexidade/index.qmd), vamos mostrar que a função custo de mínimos quadrados é convexa.

@@ -1,4 +1,4 @@
-# L-Stats Blog
+# Ideias Estocásticas
 
 Blog pessoal sobre estatística, ciência de dados e matemática. Os posts cobrem desde curiosidades matemáticas até tópicos mais técnicos como redes neurais, otimização e inferência estatística.
 
